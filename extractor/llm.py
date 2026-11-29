@@ -61,13 +61,14 @@ class LlmClient:
         response = await self._client.chat.completions.create(
             model=self.model,
             messages=messages,  # type: ignore[arg-type]
-            temperature=0,
             response_format={
                 "type": "json_schema",
                 "json_schema": {"name": "crm_card", "strict": True, "schema": schema},
             },
             extra_body={
                 "usage": {"include": True},
+                # Только провайдеры со structured outputs. Поэтому никаких необязательных параметров
+                # вроде temperature: если его не поддерживает ни один провайдер модели, OpenRouter ответит 404.
                 "provider": {"require_parameters": True},
             },
         )
