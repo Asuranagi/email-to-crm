@@ -1,0 +1,246 @@
+# Поля карточки CRM: что достаём из письма и как заполняем.
+#
+# Это единый источник постановки: из него собирается инструкция для модели,
+# а схемы в extractor/schemas.py обязаны с ним совпадать (проверяет тест).
+#
+# type         string, integer, date (YYYY-MM-DD), enum, object, list[object]
+# required     true — значение есть всегда; false — может быть null (у списков — пустой список)
+# filled_by    model — заполняет модель; code — только код; model+code — модель, код дополняет
+# values_from  откуда берутся допустимые значения enum
+# code_checks  что код проверяет после модели; не прошло — поле попадает в needs_review
+
+rules:
+  - >-
+    Бери данные только из письма — отправитель, тема, текст, подпись.
+    Не додумывай. Если значения в письме нет — null, и в needs_review
+    такое поле не добавляй.
+  - >-
+    Если значение в письме есть, но оно неоднозначное или противоречит другим
+    данным, запиши самый вероятный вариант и добавь поле в needs_review
+    с причиной — если в описании поля не сказано иное.
+  - >-
+    Значения пиши как в письме, без перевода и исправлений. Своими словами
+    по-русски пишутся только summary, urgency.reason и needs_review.reason.
+  - >-
+    В пересланном письме («Fwd», «пересылаю») клиент — автор исходного письма,
+    а не тот, кто переслал.
+  - >-
+    В цепочке ответов тип, суть, срочность и срок определяй по последнему
+    сообщению. Контакты и реквизиты можно брать и из цитируемой переписки.
+  - >-
+    Вложения не читаются. Если клиент пишет, что реквизиты или список позиций
+    во вложении, добавь company или products в needs_review с причиной
+    «данные во вложении».
+  - >-
+    Для not_lead заполни только request_type, contact, summary, urgency (low)
+    и evidence; остальное — null или пустой список.
+
+fields:
+  - name: request_type
+    type: enum
+    values_from: request_types.yaml
+    required: true
+    filled_by: model
+    how_to_fill: >-
+      Тип по главной цели письма. Если запросов несколько, выбери главный,
+      остальные упомяни в summary и добавь request_type в needs_review.
+
+  - name: company
+    type: object
+    required: false
+    filled_by: model
+    how_to_fill: >-
+      Организация клиента. null, если пишет частное лицо или компания в письме
+      не названа. Не угадывай компанию по домену почты — клиента по домену
+      ищет код (см. crm_client_id).
+    fields:
+      - name: name
+        type: string
+        required: true
+        how_to_fill: >-
+          Как в письме, вместе с формой собственности —
+          «ООО «Северный ветер»», «ИП Смирнов А. П.».
+      - name: inn
+        type: string
+        required: false
+        how_to_fill: >-
+          Только если ИНН есть в письме. Только цифры, без пробелов —
+          10 у организации, 12 у ИП.
+        code_checks:
+          - 10 или 12 цифр и верная контрольная сумма
+
+  - name: contact
+    type: object
+    required: true
+    filled_by: model
+    how_to_fill: >-
+      Человек, который пишет и с кем менеджер будет общаться дальше.
+      Данные бери из подписи и поля «От».
+    fields:
+      - name: full_name
+        type: string
+        required: false
+        how_to_fill: >-
+          ФИО как в подписи, а если подписи нет — имя из поля «От».
+          Отчество и фамилию не достраивай.
+      - name: position
+        type: string
+        required: false
+        how_to_fill: Должность как в подписи.
+      - name: email
+        type: string
+        required: true
+        how_to_fill: Email из подписи, а если в подписи его нет — адрес из поля «От».
+        code_checks:
+          - формат email
+      - name: phone
+        type: string
+        required: false
+        how_to_fill: >-
+          Как в письме, с добавочным, если он есть. Если телефонов несколько —
+          мобильный, иначе первый.
+        code_checks:
+          - приводится к виду +7XXXXXXXXXX, если номер российский
+
+  - name: summary
+    type: string
+    required: true
+    filled_by: model
+    how_to_fill: >-
+      Суть запроса в 1–2 предложениях по-русски, до 300 символов, без приветствий
+      и оценок. Главное — что нужно, сколько и к какому сроку. Пример: «Просит КП
+      на 20 ноутбуков ThinkPad E14 и 20 мониторов 24 дюйма для нового офиса,
+      поставка до 15 декабря». Для not_lead — что это за письмо: «Автоответ,
+      сотрудник в отпуске до 10 декабря».
+
+  - name: products
+    type: list[object]
+    required: false
+    filled_by: model
+    how_to_fill: >-
+      Позиции, о которых идёт речь: что клиент хочет купить или с чем у него
+      проблема. Одна позиция — один элемент списка. Нет позиций — пустой список.
+    fields:
+      - name: sku
+        type: enum
+        values_from: products.csv
+        required: false
+        how_to_fill: >-
+          SKU из каталога, только если позиция однозначно совпадает по названию
+          или синонимам. Если подходит несколько позиций («макбук», «лицензия
+          офиса») или ни одной — null, и products.sku в needs_review.
+          Пустое поле лучше чужого SKU.
+        code_checks:
+          - SKU есть в каталоге
+      - name: raw_name
+        type: string
+        required: true
+        how_to_fill: >-
+          Как назвал клиент, дословно: «макбуки для дизайнеров»,
+          «касперский на 50 компов».
+      - name: quantity
+        type: integer
+        required: false
+        how_to_fill: >-
+          Количество, если названо явно, цифрами или словами («двадцать»,
+          «десяток»). Для лицензий — число рабочих мест, для сервисных
+          контрактов — число устройств. «Пару», «несколько», «на весь отдел» —
+          null, и products.quantity в needs_review.
+        code_checks:
+          - целое число больше нуля
+
+  - name: urgency
+    type: object
+    required: true
+    filled_by: model
+    how_to_fill: Уровень и причина по критериям из urgency.yaml.
+    fields:
+      - name: level
+        type: enum
+        values_from: urgency.yaml
+        required: true
+        how_to_fill: Самый высокий уровень, под критерии которого подходит письмо.
+      - name: reason
+        type: string
+        required: true
+        how_to_fill: >-
+          Одна фраза — какой критерий сработал и где это в письме:
+          «срок — завтра», «не работает сервер, склад стоит». Если признаков
+          нет — «срок не назван, признаков срочности нет».
+
+  - name: deadline
+    type: object
+    required: false
+    filled_by: model
+    how_to_fill: >-
+      Срок, который назвал клиент, — поставки, ответа, КП, ремонта. Если сроков
+      несколько, бери самый ранний. Не назвал — null. «Срочно» и «как можно
+      скорее» — не срок, а признак для urgency.
+    fields:
+      - name: date
+        type: date
+        required: false
+        how_to_fill: >-
+          Дата, отсчитанная от даты получения письма. «До конца месяца» —
+          последний день месяца, «в течение недели» — плюс 7 дней. Если дату
+          нельзя вычислить («после согласования бюджета») — null.
+      - name: raw
+        type: string
+        required: true
+        how_to_fill: Срок дословно из письма — «до пятницы», «к 15 декабря».
+
+  - name: evidence
+    type: list[object]
+    required: true
+    filled_by: model
+    how_to_fill: >-
+      Откуда взято каждое заполненное поле, кроме summary, — дословная цитата
+      из письма. Для products — по цитате на каждую позицию. Если значение
+      выбрано из-за отсутствия признаков (urgency low, когда срочности нет),
+      цитата не нужна.
+    fields:
+      - name: field
+        type: enum
+        values_from: пути полей этого файла — company.inn, products.sku и т. п.
+        required: true
+        how_to_fill: Путь поля, которое подтверждает цитата.
+      - name: quote
+        type: string
+        required: true
+        how_to_fill: >-
+          Точный фрагмент письма до 200 символов, без пересказа, сокращений
+          и многоточий.
+        code_checks:
+          - цитата есть в тексте письма (без учёта регистра и пробелов)
+
+  - name: crm_client_id
+    type: string
+    required: false
+    filled_by: code
+    how_to_fill: >-
+      id клиента из clients.csv. Ищем сначала по ИНН, потом по домену email
+      контакта; публичные почтовые домены (gmail.com, yandex.ru, mail.ru)
+      по домену не сопоставляем. Не нашли — null, это новый клиент. Если ИНН
+      и домен указывают на разных клиентов, берём по ИНН и добавляем
+      crm_client_id в needs_review.
+
+  - name: needs_review
+    type: list[object]
+    required: false
+    filled_by: model+code
+    how_to_fill: >-
+      Что менеджеру проверить руками перед сохранением карточки. Модель
+      добавляет неоднозначные и противоречивые значения, код — поля,
+      не прошедшие code_checks. Пустое поле само по себе не повод для проверки.
+    fields:
+      - name: field
+        type: enum
+        values_from: пути полей этого файла, включая crm_client_id
+        required: true
+        how_to_fill: Путь поля, которое нужно проверить.
+      - name: reason
+        type: string
+        required: true
+        how_to_fill: >-
+          Коротко, что не так: «подходят две позиции — Р7-Офис и МойОфис»,
+          «ИНН не проходит контрольную сумму».
