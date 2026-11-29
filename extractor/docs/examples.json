@@ -1,0 +1,156 @@
+{
+  "request_fields": {
+    "from": "Ольга Дроздова <o.drozdova@granit-dev.example>",
+    "to": "sales@stekpro.example",
+    "subject": "Запрос КП: ноутбуки и мониторы для нового офиса",
+    "body": "Добрый день!\n\nКомпания «Гранит Девелопмент» в середине января открывает офис в Твери на 25 сотрудников. Просим подготовить коммерческое предложение на поставку:\n\n1. Ноутбуки Lenovo ThinkPad E14 (Core i5, 16 ГБ, 512 ГБ) — 25 шт.\n2. Мониторы 27 дюймов — 25 шт.\n3. Широкоформатные мониторы для переговорной — 2 шт.\n\nВ предложении укажите, пожалуйста, сроки поставки в Тверь и условия оплаты. Коммерческое предложение просим прислать до 4 декабря: 7 декабря утверждаем бюджет на закупку.\n\nС уважением,\nОльга Дроздова\nРуководитель административно-хозяйственного отдела\nООО «Гранит Девелопмент»\nИНН 0055292578\nТел.: +7 900 000-00-10, доб. 215\nМоб.: +7 900 000-00-11\no.drozdova@granit-dev.example",
+    "received_at": "2026-11-24T10:12:00+03:00"
+  },
+  "request_raw": {
+    "raw": "From: Сергей Котов <s.kotov@hlebdom.example>\nTo: sales@stekpro.example\nSubject: касперский\nDate: Wed, 25 Nov 2026 19:47:00 +0300\nMessage-ID: <B7F2C9A1-5D3E-4C8A-9E21-0A6F4D2B8C11@hlebdom.example>\nMIME-Version: 1.0\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: 8bit\n\nДобрый вечер\nу нас касперский кончается 10 декабря, надо продлить на все компы. посчитайте сколько выйдет плз\n\nСергей\n\nОтправлено с iPhone\n"
+  },
+  "response": {
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ООО «Гранит Девелопмент»",
+        "inn": "0055292578"
+      },
+      "contact": {
+        "full_name": "Ольга Дроздова",
+        "position": "Руководитель административно-хозяйственного отдела",
+        "email": "o.drozdova@granit-dev.example",
+        "phone": "+79000000011"
+      },
+      "summary": "Просит КП на 25 ноутбуков ThinkPad E14, 25 мониторов 27 дюймов и 2 широкоформатных монитора для нового офиса в Твери, со сроками поставки и условиями оплаты. КП нужно до 4 декабря.",
+      "products": [
+        {
+          "sku": "NB-LEN-E14",
+          "raw_name": "Ноутбуки Lenovo ThinkPad E14 (Core i5, 16 ГБ, 512 ГБ)",
+          "quantity": 25
+        },
+        {
+          "sku": "MON-SAM-S27",
+          "raw_name": "Мониторы 27 дюймов",
+          "quantity": 25
+        },
+        {
+          "sku": "MON-LG-34WQ",
+          "raw_name": "Широкоформатные мониторы для переговорной",
+          "quantity": 2
+        }
+      ],
+      "urgency": {
+        "level": "medium",
+        "reason": "КП нужно до 4 декабря — через 8 рабочих дней"
+      },
+      "deadline": {
+        "date": "2026-12-04",
+        "raw": "до 4 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Просим подготовить коммерческое предложение на поставку"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Гранит Девелопмент»"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0055292578"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Ольга Дроздова"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Руководитель административно-хозяйственного отдела"
+        },
+        {
+          "field": "contact.email",
+          "quote": "o.drozdova@granit-dev.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "Моб.: +7 900 000-00-11"
+        },
+        {
+          "field": "products",
+          "quote": "Ноутбуки Lenovo ThinkPad E14 (Core i5, 16 ГБ, 512 ГБ) — 25 шт."
+        },
+        {
+          "field": "products",
+          "quote": "Мониторы 27 дюймов — 25 шт."
+        },
+        {
+          "field": "products",
+          "quote": "Широкоформатные мониторы для переговорной — 2 шт."
+        },
+        {
+          "field": "urgency",
+          "quote": "Коммерческое предложение просим прислать до 4 декабря"
+        },
+        {
+          "field": "deadline",
+          "quote": "Коммерческое предложение просим прислать до 4 декабря"
+        }
+      ],
+      "crm_client_id": null,
+      "needs_review": []
+    },
+    "meta": {
+      "model": "provider/model-name",
+      "attempts": 1,
+      "prompt_tokens": 4850,
+      "completion_tokens": 720,
+      "cost_usd": 0.00184,
+      "llm_ms": 6420,
+      "total_ms": 6455
+    }
+  },
+  "errors": {
+    "401": {
+      "error": {
+        "code": "unauthorized",
+        "message": "Нет заголовка X-API-Key или ключ неверный",
+        "details": null
+      }
+    },
+    "422": {
+      "error": {
+        "code": "invalid_request",
+        "message": "Тело запроса не прошло проверку",
+        "details": [
+          {
+            "field": "body",
+            "message": "Нужно поле from или raw"
+          }
+        ]
+      }
+    },
+    "502": {
+      "error": {
+        "code": "llm_invalid_response",
+        "message": "Модель дважды вернула ответ не по схеме карточки. Запрос можно повторить.",
+        "details": null
+      }
+    },
+    "503": {
+      "error": {
+        "code": "not_configured",
+        "message": "Сервис не настроен: не заданы переменные окружения: OPENROUTER_API_KEY",
+        "details": null
+      }
+    },
+    "504": {
+      "error": {
+        "code": "llm_timeout",
+        "message": "Модель не ответила за 60 с. Запрос можно повторить.",
+        "details": null
+      }
+    }
+  }
+}
