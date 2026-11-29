@@ -6,27 +6,16 @@ from fastapi.testclient import TestClient
 from extractor import prompting
 from extractor.api import app
 from extractor.parsing import parse_eml
-from extractor.settings import Settings, get_settings
-from tests.helpers import EMAILS, FakeLlm, golden, model_reply
+from extractor.settings import Settings
+from tests.helpers import API_KEY, EMAILS, FakeLlm, golden, model_reply
 
-API_KEY = "test-key"
 HEADERS = {"X-API-Key": API_KEY}
 
 
 @pytest.fixture
-def settings():
-    return Settings(_env_file=None, service_api_key=API_KEY, openrouter_api_key="x", openrouter_model="fake/model")
-
-
-@pytest.fixture
-def client(settings, monkeypatch, tmp_path):
-    prompt = tmp_path / "extract.md"
-    prompt.write_text("ИНСТРУКЦИЯ", encoding="utf-8")
-    monkeypatch.setattr(prompting, "INSTRUCTIONS_PATH", prompt)
-    app.dependency_overrides[get_settings] = lambda: settings
-    with TestClient(app, raise_server_exceptions=False) as test_client:
+def client(configured_api):
+    with TestClient(configured_api, raise_server_exceptions=False) as test_client:
         yield test_client
-    app.dependency_overrides.clear()
 
 
 def use_llm(*replies):
@@ -56,7 +45,7 @@ def test_health_degraded_without_prompt(client, monkeypatch, tmp_path):
     assert body["status"] == "degraded" and body["checks"]["prompt"] is False
 
 
-@pytest.mark.parametrize("headers", [{}, {"X-API-Key": "wrong"}])
+@pytest.mark.parametrize("headers", [{}, {"X-API-Key": "wrong"}, {"X-API-Key": ""}])
 def test_v1_requires_api_key(client, headers):
     response = client.get("/v1/dictionaries", headers=headers)
     assert response.status_code == 401
@@ -160,14 +149,14 @@ def test_unexpected_error_is_500_without_traceback(client):
     assert "секретная" not in response.text and "Traceback" not in response.text
 
 
-def test_invalid_request_is_reported_before_missing_config(client, settings):
-    settings.openrouter_api_key = None
+def test_invalid_request_is_reported_before_missing_config(client, api_settings):
+    api_settings.openrouter_api_key = None
     response = client.post("/v1/emails/extract", headers=HEADERS, json={"subject": "Тема", "body": "Текст"})
     assert (response.status_code, response.json()["error"]["code"]) == (422, "invalid_request")
 
 
-def test_not_configured_is_503(client, settings):
-    settings.openrouter_api_key = None
+def test_not_configured_is_503(client, api_settings):
+    api_settings.openrouter_api_key = None
     use_llm(model_reply(golden(EMAILS[0])))
     response = client.post("/v1/emails/extract", headers=HEADERS, json=fields_payload(EMAILS[0]))
     assert response.status_code == 503
@@ -179,10 +168,18 @@ def test_not_configured_is_503(client, settings):
     }
 
 
-def test_missing_service_key_fails_closed(client, settings):
-    settings.service_api_key = None
+def test_missing_service_key_fails_closed(client, api_settings):
+    api_settings.service_api_key = None
     response = client.get("/v1/dictionaries", headers=HEADERS)
     assert (response.status_code, response.json()["error"]["code"]) == (503, "not_configured")
+
+
+def test_empty_env_values_count_as_missing(monkeypatch):
+    monkeypatch.setenv("SERVICE_API_KEY", "")
+    monkeypatch.setenv("OPENROUTER_MODEL", "")
+    settings = Settings(_env_file=None)
+    assert settings.service_api_key is None
+    assert settings.missing_llm_settings() == ["OPENROUTER_API_KEY", "OPENROUTER_MODEL"]
 
 
 def test_openapi_is_documented(client):

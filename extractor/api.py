@@ -121,7 +121,7 @@ def require_api_key(
     key: Annotated[str | None, Security(_api_key_header)],
     settings: Annotated[Settings, Depends(get_settings)],
 ) -> None:
-    if settings.service_api_key is None:
+    if not settings.service_api_key:
         raise ApiError(503, "not_configured", "Сервис не настроен: не задан SERVICE_API_KEY")
     expected = settings.service_api_key.get_secret_value().encode()
     if key is None or not secrets.compare_digest(key.encode(), expected):
@@ -283,6 +283,6 @@ def health(settings: Annotated[Settings, Depends(get_settings)]) -> HealthRespon
     checks = {
         "prompt": prompting.instructions_exist(),
         "llm_settings": not settings.missing_llm_settings(),
-        "service_api_key": settings.service_api_key is not None,
+        "service_api_key": bool(settings.service_api_key),
     }
     return HealthResponse(status="ok" if all(checks.values()) else "degraded", checks=checks)
