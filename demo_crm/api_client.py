@@ -7,11 +7,12 @@ import httpx2
 
 
 class ApiCallError(Exception):
-    def __init__(self, status_code: int | None, code: str, message: str) -> None:
+    def __init__(self, status_code: int | None, code: str, message: str, details: Any = None) -> None:
         super().__init__(f"{code}: {message}")
         self.status_code = status_code
         self.code = code
         self.message = message
+        self.details = details
 
     @property
     def permanent(self) -> bool:
@@ -42,8 +43,14 @@ class ExtractorApi:
 
     async def extract(self, payload: dict[str, Any]) -> dict[str, Any]:
         """Карточка по письму: {"card": ..., "meta": ...}."""
+        return await self._call("POST", "/v1/emails/extract", json=payload)
+
+    async def dictionaries(self) -> dict[str, Any]:
+        return await self._call("GET", "/v1/dictionaries")
+
+    async def _call(self, method: str, path: str, json: dict[str, Any] | None = None) -> dict[str, Any]:
         try:
-            response = await self._client.post("/v1/emails/extract", json=payload)
+            response = await self._client.request(method, path, json=json)
         except httpx2.TimeoutException as error:
             raise ApiCallError(None, "api_timeout", "API сервиса не ответило вовремя") from error
         except httpx2.TransportError as error:
@@ -53,7 +60,7 @@ class ExtractorApi:
             return response.json()
         try:
             error = response.json()["error"]
-            code, message = error["code"], error["message"]
+            code, message, details = error["code"], error["message"], error.get("details")
         except (ValueError, KeyError, TypeError):
-            code, message = f"http_{response.status_code}", response.text[:300]
-        raise ApiCallError(response.status_code, code, message)
+            code, message, details = f"http_{response.status_code}", response.text[:300], None
+        raise ApiCallError(response.status_code, code, message, details)

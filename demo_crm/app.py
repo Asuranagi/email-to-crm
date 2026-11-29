@@ -7,12 +7,15 @@ import logging
 import secrets
 from collections.abc import AsyncIterator
 from datetime import datetime
+from pathlib import Path
 from typing import Annotated, Any
 
 from fastapi import Depends, FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from demo_crm import mail
 from demo_crm.api_client import ApiCallError, ExtractorApi
@@ -22,17 +25,30 @@ from demo_crm.store import CardStore
 
 logger = logging.getLogger(__name__)
 
+STATIC_DIR = Path(__file__).parent / "static"
 SYNC_LIMIT = 20
 PARALLEL_REQUESTS = 3
 
 
 class DemoError(Exception):
-    def __init__(self, status_code: int, code: str, message: str, headers: dict[str, str] | None = None) -> None:
+    def __init__(
+        self, status_code: int, code: str, message: str, details: Any = None, headers: dict[str, str] | None = None
+    ) -> None:
         super().__init__(message)
         self.status_code = status_code
         self.code = code
         self.message = message
+        self.details = details
         self.headers = headers
+
+
+def _error_response(status_code: int, code: str, message: str, details: Any = None,
+                    headers: dict[str, str] | None = None) -> JSONResponse:
+    return JSONResponse(
+        status_code=status_code,
+        content={"error": {"code": code, "message": message, "details": details}},
+        headers=headers,
+    )
 
 
 def require_password(
@@ -63,21 +79,27 @@ demo_app = FastAPI(
     ),
     dependencies=[Depends(require_password)],
 )
+# Файлы страницы открыты и без пароля: данных в них нет, а пароль спросят на первом запросе к /demo.
+demo_app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 
 
 @demo_app.exception_handler(DemoError)
 async def _demo_error(request: Request, error: DemoError) -> JSONResponse:
-    return JSONResponse(
-        status_code=error.status_code,
-        content={"error": {"code": error.code, "message": error.message}},
-        headers=error.headers,
-    )
+    return _error_response(error.status_code, error.code, error.message, error.details, error.headers)
 
 
 @demo_app.exception_handler(RequestValidationError)
 async def _validation_error(request: Request, error: RequestValidationError) -> JSONResponse:
-    message = "; ".join(e["msg"] for e in error.errors())
-    return JSONResponse(status_code=422, content={"error": {"code": "invalid_request", "message": message}})
+    details = [
+        {"field": ".".join(str(part) for part in e["loc"][1:]) or "body", "message": e["msg"].removeprefix("Value error, ")}
+        for e in error.errors()
+    ]
+    return _error_response(422, "invalid_request", "Тело запроса не прошло проверку", details)
+
+
+@demo_app.exception_handler(StarletteHTTPException)
+async def _http_error(request: Request, error: StarletteHTTPException) -> JSONResponse:
+    return _error_response(error.status_code, f"http_{error.status_code}", str(error.detail))
 
 
 def get_store(settings: Annotated[DemoSettings, Depends(get_demo_settings)]) -> CardStore:
@@ -115,6 +137,7 @@ def _record(source: str, email: dict[str, Any], raw: str | None, *,
 
 def _summary(record: dict[str, Any]) -> dict[str, Any]:
     card = record["card"] or {}
+    contact = card.get("contact") or {}
     return {
         "id": record["id"],
         "source": record["source"],
@@ -125,6 +148,10 @@ def _summary(record: dict[str, Any]) -> dict[str, Any]:
         "received_at": record["email"]["date"],
         "request_type": card.get("request_type"),
         "company": (card.get("company") or {}).get("name"),
+        "contact": contact.get("full_name"),
+        "contact_email": contact.get("email"),
+        "summary": card.get("summary"),
+        "products": card.get("products") or [],
         "urgency": (card.get("urgency") or {}).get("level"),
         "crm_client_id": card.get("crm_client_id"),
         "needs_review": len(card.get("needs_review") or []),
@@ -206,7 +233,7 @@ async def process_manual(
         result = await api.extract(payload.model_dump(by_alias=True, exclude_none=True))
     except ApiCallError as error:
         status = 422 if error.permanent else 504 if error.code in ("api_timeout", "llm_timeout") else 502
-        raise DemoError(status, error.code, error.message) from error
+        raise DemoError(status, error.code, error.message, error.details) from error
 
     if payload.raw is not None:
         email = mail.describe(payload.raw.encode("utf-8", errors="replace"))
@@ -215,6 +242,15 @@ async def process_manual(
                  "to": payload.to or "", "subject": payload.subject or "", "date": None,
                  "text": payload.body or "", "text_is_html": False}
     return store.add(_record("manual", email, payload.raw, result=result))
+
+
+@demo_app.get("/dictionaries", summary="Справочники сервиса: названия типов обращений, срочности и товаров")
+async def dictionaries(api: Annotated[ExtractorApi, Depends(get_api)]) -> dict[str, Any]:
+    """CRM сопоставляет коды из карточки со своими названиями по GET /v1/dictionaries."""
+    try:
+        return await api.dictionaries()
+    except ApiCallError as error:
+        raise DemoError(502, error.code, error.message) from error
 
 
 @demo_app.get("/cards", summary="Список карточек, новые сверху")

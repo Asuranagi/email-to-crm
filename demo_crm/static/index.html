@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Демо-CRM · СтекПро</title>
+  <link rel="stylesheet" href="/demo/static/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1><a href="#">СтекПро · демо-CRM</a></h1>
+      <p class="muted">Имитация CRM: письма из тестового ящика уходят в API сервиса, в ответ приходят карточки.</p>
+    </div>
+    <div class="actions">
+      <button id="sync" class="primary" type="button">Проверить почту</button>
+      <button id="manual-toggle" type="button">Вставить письмо вручную</button>
+    </div>
+  </header>
+
+  <main>
+    <div id="status" class="status" role="status" hidden></div>
+
+    <section id="manual" class="panel" hidden>
+      <h2>Письмо вручную</h2>
+      <form id="manual-form">
+        <div class="mode">
+          <label><input type="radio" name="mode" value="fields" checked> Поля письма</label>
+          <label><input type="radio" name="mode" value="raw"> Исходный .eml</label>
+        </div>
+        <fieldset id="manual-fields">
+          <label>От <span class="muted">— имя и адрес</span>
+            <input name="from" required placeholder="Сергей Котов &lt;s.kotov@hlebdom.example&gt;">
+          </label>
+          <label>Ответить <span class="muted">— Reply-To, если письмо пришло с noreply</span>
+            <input name="reply_to" placeholder="необязательно">
+          </label>
+          <label>Тема
+            <input name="subject">
+          </label>
+          <label>Текст письма
+            <textarea name="body" rows="8" required></textarea>
+          </label>
+        </fieldset>
+        <fieldset id="manual-raw" hidden disabled>
+          <label>Письмо целиком, с заголовками
+            <textarea name="raw" rows="14" required placeholder="From: …&#10;Subject: …&#10;&#10;Текст письма"></textarea>
+          </label>
+        </fieldset>
+        <div id="manual-status" class="status" role="status" hidden></div>
+        <div class="actions">
+          <button class="primary" type="submit">Обработать</button>
+          <button id="manual-cancel" type="button">Отмена</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="list-view"></section>
+    <section id="detail-view" hidden></section>
+  </main>
+
+  <script src="/demo/static/app.js"></script>
+</body>
+</html>

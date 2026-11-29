@@ -171,7 +171,24 @@ def test_manual_email(demo, configured_api):
 def test_manual_email_passes_api_validation_error(demo):
     response = demo.post("/emails/manual", json={"subject": "Тема", "body": "Текст"})
     assert response.status_code == 422
-    assert response.json() == {"error": {"code": "invalid_request", "message": "Тело запроса не прошло проверку"}}
+    assert response.json() == {"error": {
+        "code": "invalid_request",
+        "message": "Тело запроса не прошло проверку",
+        "details": [{"field": "body", "message": "Нужно поле from или raw"}],
+    }}
+
+
+def test_dictionaries_come_from_api(demo):
+    body = demo.get("/dictionaries").json()
+    assert {t["code"] for t in body["request_types"]} >= {"order", "not_lead"}
+    assert any(p["sku"] == "NB-APL-MBA13" for p in body["products"])
+
+
+def test_dictionaries_without_api_key(demo, demo_settings):
+    del demo_app.dependency_overrides[get_api]
+    demo_settings.api_key = None
+    response = demo.get("/dictionaries")
+    assert (response.status_code, response.json()["error"]["code"]) == (503, "not_configured")
 
 
 def test_unknown_card_is_404(demo):
