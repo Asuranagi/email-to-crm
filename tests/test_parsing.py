@@ -16,6 +16,19 @@ def test_parse_eml_headers_and_body():
     assert not email.auto_submitted
 
 
+def test_reply_to_header():
+    email = parse_eml((EMAILS_DIR / "06_site_form_reply_to.eml").read_bytes())
+    assert email.sender_email == "noreply@stekpro.example"
+    assert email.reply_to == "Марина Осипова <m.osipova@pixel-studio.example>"
+    assert email.distinct_reply_to == "m.osipova@pixel-studio.example"
+
+
+def test_reply_to_equal_to_sender_is_not_distinct():
+    email = from_fields(sender="Анна <a@x.example>", reply_to="A <A@X.example>", body="Текст")
+    assert email.reply_to_email == "a@x.example" and email.distinct_reply_to is None
+    assert from_fields(sender="a@x.example", body="Текст").distinct_reply_to is None
+
+
 def test_auto_submitted_header():
     assert parse_eml((EMAILS_DIR / "05_autoreply_not_lead.eml").read_bytes()).auto_submitted
 

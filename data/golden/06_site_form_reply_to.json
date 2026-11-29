@@ -1,0 +1,47 @@
+{
+  "request_type": "order",
+  "company": {
+    "name": "ООО «Студия Пиксель»",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Марина Осипова",
+    "position": null,
+    "email": "m.osipova@pixel-studio.example",
+    "phone": "+79000000061"
+  },
+  "summary": "Заявка с сайта: просит выставить счёт на 4 ноутбука MacBook Air 13 и 4 монитора Dell P2425H для новых дизайнеров. Технику хотят получить до 18 декабря.",
+  "products": [
+    {
+      "sku": "NB-APL-MBA13",
+      "raw_name": "4 ноутбука MacBook Air 13 для новых дизайнеров",
+      "quantity": 4
+    },
+    {
+      "sku": "MON-DEL-P2425H",
+      "raw_name": "4 монитора Dell 24 дюйма (P2425H)",
+      "quantity": 4
+    }
+  ],
+  "urgency": {
+    "level": "low",
+    "reason": "Технику нужно получить до 18 декабря — через 16 рабочих дней, других признаков срочности нет"
+  },
+  "deadline": {
+    "date": "2026-12-18",
+    "raw": "до 18 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Выставьте, пожалуйста, счёт на ООО «Студия Пиксель»"},
+    {"field": "company.name", "quote": "Компания: ООО «Студия Пиксель»"},
+    {"field": "contact.full_name", "quote": "Имя: Марина Осипова"},
+    {"field": "contact.email", "quote": "E-mail: m.osipova@pixel-studio.example"},
+    {"field": "contact.phone", "quote": "Телефон: +7 900 000-00-61"},
+    {"field": "products", "quote": "4 ноутбука MacBook Air 13 для новых дизайнеров"},
+    {"field": "products", "quote": "4 монитора Dell 24 дюйма (P2425H)"},
+    {"field": "urgency", "quote": "Технику хорошо бы получить до 18 декабря"},
+    {"field": "deadline", "quote": "Технику хорошо бы получить до 18 декабря"}
+  ],
+  "crm_client_id": "CL-006",
+  "needs_review": []
+}

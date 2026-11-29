@@ -20,6 +20,13 @@ class ParsedEmail:
     message_id: str | None
     text: str
     auto_submitted: bool = False
+    reply_to: str = ""
+    reply_to_email: str = ""
+
+    @property
+    def distinct_reply_to(self) -> str | None:
+        """Адрес из Reply-To, если он есть и отличается от From: так приходят заявки с сайта и из тикет-систем."""
+        return self.reply_to_email if self.reply_to_email not in ("", self.sender_email) else None
 
 
 def parse_eml(raw: bytes) -> ParsedEmail:
@@ -29,6 +36,7 @@ def parse_eml(raw: bytes) -> ParsedEmail:
     html = msg.get_body(preferencelist=("html",))
     return from_fields(
         sender=str(msg.get("From", "")),
+        reply_to=str(msg.get("Reply-To", "")),
         to=str(msg.get("To", "")),
         subject=str(msg.get("Subject", "")),
         date=str(msg.get("Date", "")) or None,
@@ -49,6 +57,7 @@ def from_fields(
     date: str | datetime | None = None,
     message_id: str | None = None,
     auto_submitted: bool = False,
+    reply_to: str = "",
 ) -> ParsedEmail:
     name, address = parseaddr(sender)
     text = body if body and body.strip() else html_to_text(html or "")
@@ -62,6 +71,8 @@ def from_fields(
         message_id=message_id,
         text=_tidy(text),
         auto_submitted=auto_submitted,
+        reply_to=reply_to.strip(),
+        reply_to_email=parseaddr(reply_to)[1].lower(),
     )
 
 

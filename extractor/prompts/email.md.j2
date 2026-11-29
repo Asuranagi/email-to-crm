@@ -1,4 +1,7 @@
 От: {{ email.sender }}
+{% if email.distinct_reply_to %}
+Ответить: {{ email.reply_to }}
+{% endif %}
 Кому: {{ email.to }}
 Дата: {{ email.date.strftime("%Y-%m-%d %H:%M %z") if email.date else "не указана" }}
 Тема: {{ email.subject }}

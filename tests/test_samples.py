@@ -16,7 +16,7 @@ GOLDEN = sorted((DATA_DIR / "golden").glob("*.json"))
 def _email_text(path: Path) -> str:
     msg = message_from_bytes(path.read_bytes(), policy=policy.default)
     body = msg.get_body(preferencelist=("plain",)).get_content()
-    return "\n".join([str(msg["From"]), str(msg["Subject"]), body])
+    return "\n".join([str(msg["From"]), str(msg["Reply-To"] or ""), str(msg["Subject"]), body])
 
 
 def _normalize(text: str) -> str:

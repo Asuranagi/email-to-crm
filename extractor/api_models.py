@@ -26,6 +26,13 @@ class ExtractRequest(BaseModel):
         alias="from",
         description="Отправитель: «Имя <email>» или просто email. Обязательно, если нет raw.",
     )
+    reply_to: str | None = Field(
+        None,
+        description=(
+            "Адрес для ответа (заголовок Reply-To). Заявки с сайта и из тикет-систем приходят с noreply, "
+            "а настоящий адрес клиента — здесь. Если отличается от from, клиент в базе ищется сначала по нему."
+        ),
+    )
     to: str | None = Field(None, description="Получатель.")
     subject: str | None = Field(None, description="Тема письма.")
     body: str | None = Field(None, max_length=MAX_BODY_CHARS, description="Текст письма.")
@@ -44,7 +51,7 @@ class ExtractRequest(BaseModel):
 
     @model_validator(mode="after")
     def _one_source(self) -> "ExtractRequest":
-        fields = (self.from_, self.to, self.subject, self.body, self.body_html)
+        fields = (self.from_, self.reply_to, self.to, self.subject, self.body, self.body_html)
         if self.raw is not None:
             if any(value is not None for value in fields):
                 raise ValueError("Передайте либо raw, либо поля письма (from, to, subject, body), но не то и другое сразу")

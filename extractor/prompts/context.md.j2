@@ -59,6 +59,9 @@
 - Дата получения письма неизвестна.
 {% endif %}
 - Отправитель по заголовку From: {{ facts.sender_email or "не указан" }}.
+{% if facts.reply_to_email %}
+- Ответить: {{ email.reply_to }} — заголовок Reply-To, адрес отличается от From.
+{% endif %}
 {% if email.auto_submitted %}
 - В заголовках есть Auto-Submitted: письмо отправлено автоматически.
 {% endif %}

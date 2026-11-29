@@ -157,6 +157,7 @@ def _to_parsed_email(payload: ExtractRequest) -> ParsedEmail:
     else:
         email = from_fields(
             sender=payload.from_ or "",
+            reply_to=payload.reply_to or "",
             to=payload.to or "",
             subject=payload.subject or "",
             body=payload.body,
@@ -171,7 +172,7 @@ def _to_parsed_email(payload: ExtractRequest) -> ParsedEmail:
     tags=["Письма"],
     summary="Извлечь карточку CRM из письма",
     description=(
-        "Принимает письмо — исходный `.eml` в поле `raw` или поля `from`, `to`, `subject`, `body` — "
+        "Принимает письмо — исходный `.eml` в поле `raw` или поля `from`, `reply_to`, `to`, `subject`, `body` — "
         "и возвращает карточку CRM и служебные данные: модель, токены, время, стоимость. "
         "Обработка занимает несколько секунд: внутри вызывается языковая модель."
     ),

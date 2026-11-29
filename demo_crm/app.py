@@ -188,6 +188,7 @@ class ManualEmail(BaseModel):
 
     raw: str | None = Field(None, description="Исходное письмо целиком (.eml)")
     from_: str | None = Field(None, alias="from", description="Отправитель: «Имя <адрес>» или адрес")
+    reply_to: str | None = Field(None, description="Адрес для ответа (Reply-To), если письмо пришло с noreply")
     to: str | None = None
     subject: str | None = None
     body: str | None = Field(None, description="Текст письма")
@@ -210,8 +211,9 @@ async def process_manual(
     if payload.raw is not None:
         email = mail.describe(payload.raw.encode("utf-8", errors="replace"))
     else:
-        email = {"message_id": None, "from": payload.from_ or "", "to": payload.to or "",
-                 "subject": payload.subject or "", "date": None, "text": payload.body or "", "text_is_html": False}
+        email = {"message_id": None, "from": payload.from_ or "", "reply_to": payload.reply_to or "",
+                 "to": payload.to or "", "subject": payload.subject or "", "date": None,
+                 "text": payload.body or "", "text_is_html": False}
     return store.add(_record("manual", email, payload.raw, result=result))
 
 

@@ -104,6 +104,7 @@ def describe(raw: bytes) -> dict[str, Any]:
     return {
         "message_id": str(message["Message-ID"]).strip() if message["Message-ID"] else None,
         "from": str(message["From"] or ""),
+        "reply_to": str(message["Reply-To"] or ""),
         "to": str(message["To"] or ""),
         "subject": str(message["Subject"] or ""),
         "date": date,

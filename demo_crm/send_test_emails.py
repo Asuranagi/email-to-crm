@@ -3,7 +3,8 @@
 Запуск: uv run python -m demo_crm.send_test_emails [--dry-run] [--to адрес] [файлы.eml ...]
 
 Яндекс не отправляет письма с чужим адресом в From, поэтому адрес отправителя
-заменяется на SENDER_EMAIL, а имя остаётся; исходный адрес уходит в Reply-To.
+заменяется на SENDER_EMAIL, а имя остаётся. Исходный адрес уходит в Reply-To,
+если Reply-To в письме ещё нет; сервис ищет клиента сначала по нему.
 Message-ID каждый раз новый, чтобы повторная отправка не считалась дублем.
 Дата и остальные заголовки (например Auto-Submitted) остаются из файла.
 """
@@ -48,8 +49,8 @@ def prepare(raw: bytes, *, sender: str, recipient: str) -> EmailMessage:
     message.replace_header("From", Address(original.display_name, addr_spec=sender))
     message.replace_header("To", recipient)
     message.replace_header("Message-ID", make_msgid(domain=sender.rpartition("@")[2]))
-    del message["Reply-To"]
-    message["Reply-To"] = original
+    if message["Reply-To"] is None:
+        message["Reply-To"] = original
     return message
 
 

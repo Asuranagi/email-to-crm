@@ -15,6 +15,7 @@ _PHONE_RE = re.compile(
     re.IGNORECASE,
 )
 _INN_RE = re.compile(r"ИНН(?:\s*/\s*КПП)?\s*[:№]?\s*(\d{12}|\d{10})(?!\d)", re.IGNORECASE)
+_SIGNS = {"inn": "ИНН", "domain": "домен почты"}
 
 
 @dataclass(frozen=True)
@@ -36,6 +37,7 @@ class CodeFacts:
     emails: tuple[str, ...]
     phones: tuple[Phone, ...]
     inns: tuple[Inn, ...]
+    reply_to_email: str | None = None
 
 
 @dataclass(frozen=True)
@@ -46,7 +48,7 @@ class ClientMatch:
 
 
 def extract_facts(email: ParsedEmail) -> CodeFacts:
-    emails = [email.sender_email, *(e.lower() for e in _EMAIL_RE.findall(email.text))]
+    emails = [email.sender_email, email.distinct_reply_to, *(e.lower() for e in _EMAIL_RE.findall(email.text))]
     phones = [
         Phone(
             raw=m.group(0).strip(),
@@ -61,6 +63,7 @@ def extract_facts(email: ParsedEmail) -> CodeFacts:
         emails=_unique(e for e in emails if e),
         phones=_unique(phones),
         inns=_unique(inns),
+        reply_to_email=email.distinct_reply_to,
     )
 
 
@@ -74,22 +77,28 @@ def email_domain(address: str) -> str:
     return address.rpartition("@")[2].lower()
 
 
-def match_client(inns: Iterable[str], domains: Iterable[str]) -> ClientMatch:
-    """Клиент из clients.csv: сначала по ИНН, потом по домену почты."""
+def match_client(inns: Iterable[str], domains: Iterable[str], *, domains_first: bool = False) -> ClientMatch:
+    """Клиент из clients.csv по ИНН и доменам почты в порядке их перечисления.
+
+    По умолчанию ИНН важнее домена, с domains_first — наоборот. Если признаки указывают
+    на разных клиентов, побеждает более важный, а расхождение уходит в conflict.
+    """
     clients = resources.clients()
     by_inn = {c["inn"]: c["id"] for c in clients}
     by_domain = {c["email_domain"]: c["id"] for c in clients}
     public = resources.public_email_domains()
 
-    inn_id = next((by_inn[i] for i in inns if i in by_inn), None)
-    domain_id = next((by_domain[d] for d in domains if d not in public and d in by_domain), None)
-
-    if inn_id and domain_id and inn_id != domain_id:
-        return ClientMatch(inn_id, "inn", f"ИНН указывает на {inn_id}, а домен почты — на {domain_id}")
-    if inn_id:
-        return ClientMatch(inn_id, "inn")
-    if domain_id:
-        return ClientMatch(domain_id, "domain")
+    found = {
+        "inn": next((by_inn[i] for i in inns if i in by_inn), None),
+        "domain": next((by_domain[d] for d in domains if d not in public and d in by_domain), None),
+    }
+    first, second = ("domain", "inn") if domains_first else ("inn", "domain")
+    if found[first] and found[second] and found[first] != found[second]:
+        conflict = f"{_SIGNS[first]} указывает на {found[first]}, а {_SIGNS[second]} — на {found[second]}"
+        return ClientMatch(found[first], first, conflict)
+    for sign in (first, second):
+        if found[sign]:
+            return ClientMatch(found[sign], sign)
     return ClientMatch(None, None)
 
 

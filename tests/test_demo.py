@@ -17,7 +17,7 @@ from demo_crm.send_test_emails import prepare
 from demo_crm.settings import DemoSettings, get_demo_settings
 from demo_crm.store import CardStore
 from extractor.llm import LlmReply
-from tests.helpers import API_KEY, EMAILS, golden, model_reply
+from tests.helpers import API_KEY, EMAILS, SITE_FORM, golden, model_reply
 
 DEMO_DIR = Path(__file__).parent.parent / "demo_crm"
 EMPTY_EMAIL = b"From: a@b.example\r\nSubject: pusto\r\nMessage-ID: <empty@b.example>\r\n\r\n   \r\n"
@@ -229,3 +229,27 @@ def test_prepare_for_smtp_keeps_client_in_reply_to():
     assert sent["message_id"] != source["message_id"]
     assert (sent["subject"], sent["date"], sent["text"]) == (source["subject"], source["date"], source["text"])
     assert message["Auto-Submitted"] == "auto-replied"
+
+
+def test_prepare_keeps_existing_reply_to():
+    message = prepare(SITE_FORM.read_bytes(), sender="sender@yandex.example", recipient="inbox@yandex.example")
+    assert str(message["From"]) == "Сайт СтекПро <sender@yandex.example>"
+    assert str(message["Reply-To"]) == "Марина Осипова <m.osipova@pixel-studio.example>"
+
+
+def _smtp_copy(path: Path) -> bytes:
+    """Письмо в том виде, в каком его доставит SMTP-скрипт: From — второй ящик на публичном домене."""
+    out = io.BytesIO()
+    BytesGenerator(out).flatten(prepare(path.read_bytes(), sender="sender@yandex.ru", recipient="inbox@yandex.ru"))
+    return out.getvalue()
+
+
+def test_emails_sent_by_script_give_golden_cards(demo, configured_api):
+    configured_api.state.llm = LlmByEmail(*EMAILS)
+    use_inbox(*(_smtp_copy(p) for p in EMAILS))
+
+    body = demo.post("/inbox/sync").json()
+    assert (len(body["saved"]), body["failed"]) == (len(EMAILS), [])
+    cards = {r["email"]["subject"]: r["card"] for r in (demo.get(f"/cards/{s['id']}").json() for s in body["saved"])}
+    for path in EMAILS:
+        assert cards[mail.describe(path.read_bytes())["subject"]] == golden(path), path.stem

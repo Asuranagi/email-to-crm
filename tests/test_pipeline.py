@@ -8,7 +8,7 @@ from extractor import prompting
 from extractor.checks import normalize_for_match
 from extractor.parsing import parse_eml
 from extractor.pipeline import ExtractionError, extract_card
-from tests.helpers import EMAILS, FakeLlm, golden, model_reply
+from tests.helpers import EMAILS, SITE_FORM, FakeLlm, golden, model_reply
 
 
 @pytest.fixture(autouse=True)
@@ -69,6 +69,34 @@ def test_hallucinated_contact_data_goes_to_review():
     flags = {(f.field, f.reason) for f in card.needs_review}
     assert ("contact.phone", "такого телефона нет в письме") in flags
     assert ("company.inn", "такого ИНН нет в тексте письма") in flags
+
+
+def test_reply_to_is_shown_to_model_only_when_it_differs():
+    _, llm = _run(SITE_FORM, model_reply(golden(SITE_FORM)))
+    system, user = llm.calls[0]
+    reply_to = "Марина Осипова <m.osipova@pixel-studio.example>"
+    assert f"- Ответить: {reply_to} — заголовок Reply-To" in system["content"]
+    assert user["content"].startswith(f"От: Сайт СтекПро <noreply@stekpro.example>\nОтветить: {reply_to}\nКому:")
+
+    _, llm = _run(EMAILS[0], model_reply(golden(EMAILS[0])))
+    assert "Ответить:" not in llm.calls[0][0]["content"] + llm.calls[0][1]["content"]
+
+
+def test_client_is_found_by_reply_to_even_if_model_picks_noreply():
+    reply = model_reply(golden(SITE_FORM))
+    reply["contact"]["email"] = "noreply@stekpro.example"
+    card = _run(SITE_FORM, reply)[0].card
+    assert card.crm_client_id == "CL-006"
+    assert card.needs_review == []
+
+
+def test_reply_to_beats_inn_and_conflict_goes_to_review():
+    reply = model_reply(golden(SITE_FORM))
+    reply["company"]["inn"] = "0070651292"
+    card = _run(SITE_FORM, reply)[0].card
+    assert card.crm_client_id == "CL-006"
+    flags = {(f.field, f.reason) for f in card.needs_review}
+    assert ("crm_client_id", "домен почты указывает на CL-006, а ИНН — на CL-007") in flags
 
 
 def test_schema_for_model_has_no_docs():

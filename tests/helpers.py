@@ -6,6 +6,7 @@ from extractor.llm import LlmReply
 
 DATA_DIR = Path(__file__).parent.parent / "data"
 EMAILS = sorted((DATA_DIR / "emails").glob("*.eml"))
+SITE_FORM = DATA_DIR / "emails" / "06_site_form_reply_to.eml"
 CODE_REASONS = {"ИНН не проходит контрольную сумму"}
 API_KEY = "test-key"
 

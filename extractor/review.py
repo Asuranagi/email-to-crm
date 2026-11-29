@@ -76,9 +76,14 @@ def build_card(
 
     inn_candidates = [company.inn] if company and company.inn else []
     inn_candidates += [inn.value for inn in facts.inns]
+    if facts.reply_to_email:
+        addresses = [facts.reply_to_email, facts.sender_email, contact.email]
+    else:
+        addresses = [contact.email, facts.sender_email]
     match = rules.match_client(
         inns=[inn for inn in inn_candidates if is_valid_inn(inn)],
-        domains=[rules.email_domain(contact.email), rules.email_domain(facts.sender_email)],
+        domains=[rules.email_domain(address) for address in addresses],
+        domains_first=facts.reply_to_email is not None,
     )
     if match.conflict:
         flag("crm_client_id", match.conflict)

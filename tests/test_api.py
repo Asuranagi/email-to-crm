@@ -7,7 +7,7 @@ from extractor import prompting
 from extractor.api import app
 from extractor.parsing import parse_eml
 from extractor.settings import Settings
-from tests.helpers import API_KEY, EMAILS, FakeLlm, golden, model_reply
+from tests.helpers import API_KEY, EMAILS, SITE_FORM, FakeLlm, golden, model_reply
 
 HEADERS = {"X-API-Key": API_KEY}
 
@@ -26,8 +26,9 @@ def use_llm(*replies):
 
 def fields_payload(email_path):
     email = parse_eml(email_path.read_bytes())
-    return {"from": email.sender, "to": email.to, "subject": email.subject, "body": email.text,
-            "received_at": email.date.isoformat()}
+    payload = {"from": email.sender, "to": email.to, "subject": email.subject, "body": email.text,
+               "received_at": email.date.isoformat()}
+    return {**payload, "reply_to": email.reply_to} if email.reply_to else payload
 
 
 def test_health_without_key(client):
@@ -71,6 +72,14 @@ def test_extract_from_fields(client):
     assert body["meta"]["prompt_tokens"] == 1000 and body["meta"]["cost_usd"] == 0.001
     assert body["meta"]["total_ms"] >= 0
     assert llm.calls[0][1]["content"].startswith("От: Ольга Дроздова")
+
+
+def test_extract_from_fields_with_reply_to(client):
+    llm = use_llm(model_reply(golden(SITE_FORM)))
+    response = client.post("/v1/emails/extract", headers=HEADERS, json=fields_payload(SITE_FORM))
+    assert response.status_code == 200
+    assert response.json()["card"] == golden(SITE_FORM)
+    assert "Ответить: Марина Осипова <m.osipova@pixel-studio.example>" in llm.calls[0][1]["content"]
 
 
 def test_extract_from_raw_eml(client):
