@@ -1,3 +1,5 @@
+import re
+
 import httpx2
 import openai
 import pytest
@@ -82,6 +84,14 @@ def test_extract_from_fields_with_reply_to(client):
     assert "Ответить: Марина Осипова <m.osipova@pixel-studio.example>" in llm.calls[0][1]["content"]
 
 
+def test_email_without_date_is_received_now_in_moscow(client):
+    llm = use_llm(model_reply(golden(EMAILS[0])))
+    payload = fields_payload(EMAILS[0])
+    del payload["received_at"]
+    assert client.post("/v1/emails/extract", headers=HEADERS, json=payload).status_code == 200
+    assert re.search(r"^Дата: \d{4}-\d{2}-\d{2} \d{2}:\d{2} \+0300$", llm.calls[0][1]["content"], re.MULTILINE)
+
+
 def test_extract_from_raw_eml(client):
     email = EMAILS[3]
     use_llm(model_reply(golden(email)))
@@ -137,15 +147,32 @@ def test_model_timeout_is_504(client):
     assert (response.status_code, response.json()["error"]["code"]) == (504, "llm_timeout")
 
 
-def test_provider_error_is_502(client):
-    request = httpx2.Request("POST", "https://openrouter.ai/api/v1")
-    error = openai.APIStatusError("Insufficient credits", response=httpx2.Response(402, request=request), body=None)
-    use_llm(error)
+def provider_error(status, message):
+    response = httpx2.Response(status, request=httpx2.Request("POST", "https://openrouter.ai/api/v1"))
+    return openai.APIStatusError(
+        f"Error code: {status} - {message}", response=response, body={"message": message, "code": status}
+    )
+
+
+def test_provider_rejection_is_not_retryable(client):
+    use_llm(provider_error(402, "Insufficient credits."))
+    response = client.post("/v1/emails/extract", headers=HEADERS, json=fields_payload(EMAILS[0]))
+    assert response.status_code == 502
+    assert response.json()["error"] == {
+        "code": "llm_rejected",
+        "message": "Провайдер модели отклонил запрос (код 402): Insufficient credits. "
+                   "Повтор не поможет, проверьте настройки сервиса.",
+        "details": None,
+    }
+
+
+def test_provider_outage_is_retryable(client):
+    use_llm(provider_error(503, "Service Unavailable"))
     response = client.post("/v1/emails/extract", headers=HEADERS, json=fields_payload(EMAILS[0]))
     assert response.status_code == 502
     assert response.json()["error"] == {
         "code": "llm_error",
-        "message": "Провайдер модели вернул ошибку 402. Запрос можно повторить.",
+        "message": "Провайдер модели вернул ошибку 503. Запрос можно повторить.",
         "details": None,
     }
 

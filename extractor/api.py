@@ -13,6 +13,7 @@ from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
 from typing import Annotated, Any
+from zoneinfo import ZoneInfo
 
 import openai
 from fastapi import APIRouter, Body, Depends, FastAPI, Request, Security
@@ -39,6 +40,9 @@ logger = logging.getLogger(__name__)
 
 DOCS_DIR = Path(__file__).parent / "docs"
 EXAMPLES = json.loads((DOCS_DIR / "examples.json").read_text(encoding="utf-8"))
+COMPANY_TZ = ZoneInfo("Europe/Moscow")
+# Коды, на которых повторяет и сам клиент OpenAI; остальные ошибки повтором не лечатся.
+RETRYABLE_PROVIDER_STATUSES = {408, 409, 429}
 
 
 class ApiError(Exception):
@@ -163,8 +167,15 @@ def _to_parsed_email(payload: ExtractRequest) -> ParsedEmail:
             body=payload.body,
             html=payload.body_html,
         )
-    received_at = payload.received_at or email.date or datetime.now().astimezone()
+    received_at = payload.received_at or email.date or datetime.now(COMPANY_TZ)
     return replace(email, date=received_at)
+
+
+def _provider_message(error: openai.APIStatusError) -> str:
+    """Текст ошибки из ответа провайдера, без префикса «Error code: N», который добавляет клиент OpenAI."""
+    message = error.body.get("message") if isinstance(error.body, dict) else None
+    text = message if isinstance(message, str) and message else error.message
+    return text.rstrip(". ")
 
 
 @v1.post(
@@ -180,7 +191,7 @@ def _to_parsed_email(payload: ExtractRequest) -> ParsedEmail:
     responses={
         200: {"content": {"application/json": {"example": EXAMPLES["response"]}}},
         422: _error_doc(422, "Тело запроса не прошло проверку или в письме нет текста."),
-        502: _error_doc(502, "Модель вернула ответ не по схеме или провайдер модели недоступен."),
+        502: _error_doc(502, "Модель вернула ответ не по схеме, провайдер модели недоступен или отклонил запрос."),
         504: _error_doc(504, "Модель не ответила вовремя."),
     },
 )
@@ -224,8 +235,15 @@ async def extract(
         raise ApiError(504, "llm_timeout", "Модель не ответила вовремя. Запрос можно повторить.") from error
     except openai.APIStatusError as error:
         logger.warning("Провайдер модели вернул %s: %s", error.status_code, error.message)
+        if error.status_code in RETRYABLE_PROVIDER_STATUSES or error.status_code >= 500:
+            raise ApiError(
+                502, "llm_error", f"Провайдер модели вернул ошибку {error.status_code}. Запрос можно повторить."
+            ) from error
         raise ApiError(
-            502, "llm_error", f"Провайдер модели вернул ошибку {error.status_code}. Запрос можно повторить."
+            502,
+            "llm_rejected",
+            f"Провайдер модели отклонил запрос (код {error.status_code}): {_provider_message(error)}. "
+            "Повтор не поможет, проверьте настройки сервиса.",
         ) from error
     except openai.APIConnectionError as error:
         raise ApiError(502, "llm_error", "Провайдер модели недоступен. Запрос можно повторить.") from error

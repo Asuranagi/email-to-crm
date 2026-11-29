@@ -5,12 +5,12 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 
 from extractor import resources
-from extractor.checks import is_valid_inn
+from extractor.checks import EMAIL_RE, is_valid_inn
 from extractor.parsing import ParsedEmail
 
-_EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+# Без +7/8 номер узнаётся только по коду города в скобках: иначе за телефон сойдут 10 цифр ИНН.
 _PHONE_RE = re.compile(
-    r"(?<![\d+])(?:\+7|8)[\s\-(]*(\d{3})[\s\-)]*(\d{3})[\s\-]*(\d{2})[\s\-]*(\d{2})(?!\d)"
+    r"(?<![\d+])(?:(?:\+7|8)[\s\-(]*|\((?=\d{3}\)))(\d{3})[\s\-)]*(\d{3})[\s\-]*(\d{2})[\s\-]*(\d{2})(?!\d)"
     r"(?:[\s,]*(?:доб|доп|ext)\.?\s*(\d{1,6}))?",
     re.IGNORECASE,
 )
@@ -48,7 +48,7 @@ class ClientMatch:
 
 
 def extract_facts(email: ParsedEmail) -> CodeFacts:
-    emails = [email.sender_email, email.distinct_reply_to, *(e.lower() for e in _EMAIL_RE.findall(email.text))]
+    emails = [email.sender_email, email.distinct_reply_to, *(e.lower() for e in EMAIL_RE.findall(email.text))]
     phones = [
         Phone(
             raw=m.group(0).strip(),

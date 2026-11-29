@@ -1,4 +1,5 @@
 import ast
+import asyncio
 import io
 import json
 from email.generator import BytesGenerator
@@ -11,7 +12,7 @@ from pydantic import SecretStr
 
 from demo_crm import mail
 from demo_crm.api_client import ExtractorApi
-from demo_crm.app import demo_app, get_api, get_inbox
+from demo_crm.app import demo_app, get_api, get_inbox, sync_inbox
 from demo_crm.mail import InboxMessage
 from demo_crm.send_test_emails import prepare
 from demo_crm.settings import DemoSettings, get_demo_settings
@@ -124,6 +125,25 @@ def test_resync_of_same_message_is_duplicate(demo, configured_api):
     body = demo.post("/inbox/sync").json()
     assert (body["fetched"], body["saved"], body["duplicates"]) == (1, [], 1)
     assert inbox.seen == ["1"] and len(demo.get("/cards").json()) == 1
+
+
+class SlowApi:
+    """Отвечает не сразу, как настоящее API: пока ждём модель, успевает начаться вторая синхронизация."""
+
+    async def extract(self, payload):
+        await asyncio.sleep(0.05)
+        return {"card": golden(EMAILS[1]), "meta": {}}
+
+
+def test_parallel_syncs_do_not_duplicate_cards(tmp_path):
+    store = CardStore(tmp_path / "cards.json")
+    inbox = FakeInbox(EMAILS[1].read_bytes())
+
+    async def two_syncs():
+        await asyncio.gather(sync_inbox(store, inbox, SlowApi()), sync_inbox(store, inbox, SlowApi()))
+
+    asyncio.run(two_syncs())
+    assert len(store.all()) == 1 and inbox.seen == ["1"]
 
 
 def test_temporary_api_failure_leaves_email_unread(demo, configured_api):

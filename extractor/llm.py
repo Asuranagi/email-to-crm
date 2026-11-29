@@ -54,6 +54,8 @@ class LlmClient:
             api_key=settings.openrouter_api_key.get_secret_value(),
             base_url=settings.openrouter_base_url,
             timeout=settings.llm_timeout_s,
+            # Повтор после таймаута ждёт ещё llm_timeout_s: с двумя повторами по умолчанию запрос висел бы втрое дольше.
+            max_retries=1,
         )
 
     async def complete(self, messages: list[dict[str, str]], *, schema: dict[str, Any]) -> LlmReply:

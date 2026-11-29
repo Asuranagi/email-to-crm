@@ -6,7 +6,7 @@ _INN10_WEIGHTS = (2, 4, 10, 3, 5, 9, 4, 6, 8)
 _INN11_WEIGHTS = (7, 2, 4, 10, 3, 5, 9, 4, 6, 8)
 _INN12_WEIGHTS = (3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8)
 
-_EMAIL_FORMAT = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
+EMAIL_RE = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+")
 
 # Модели заменяют типографские символы на «простые» и наоборот,
 # поэтому цитаты сравниваются после приведения к одному виду.
@@ -41,7 +41,7 @@ def is_valid_inn(inn: str) -> bool:
 
 
 def is_valid_email(address: str) -> bool:
-    return _EMAIL_FORMAT.fullmatch(address) is not None
+    return EMAIL_RE.fullmatch(address) is not None
 
 
 def normalize_for_match(text: str) -> str:

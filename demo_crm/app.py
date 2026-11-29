@@ -28,6 +28,7 @@ logger = logging.getLogger(__name__)
 STATIC_DIR = Path(__file__).parent / "static"
 SYNC_LIMIT = 20
 PARALLEL_REQUESTS = 3
+_SYNC_LOCK = asyncio.Lock()
 
 
 class DemoError(Exception):
@@ -169,7 +170,13 @@ async def sync_inbox(
 
     Прочитанным письмо помечается, только когда по нему есть запись. Если API временно
     недоступно, письмо остаётся непрочитанным и уйдёт при следующей синхронизации.
+    Синхронизации идут по одной: вторая ждёт первую, иначе обе возьмут одни и те же письма.
     """
+    async with _SYNC_LOCK:
+        return await _sync(store, inbox, api)
+
+
+async def _sync(store: CardStore, inbox: Inbox, api: ExtractorApi) -> dict[str, Any]:
     try:
         messages = await asyncio.to_thread(inbox.fetch_unseen, SYNC_LIMIT)
     except MailboxError as error:
