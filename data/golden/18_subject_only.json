@@ -1,0 +1,31 @@
+{
+  "request_type": "order",
+  "company": null,
+  "contact": {
+    "full_name": "Карина Лис",
+    "position": null,
+    "email": "k.lis@finconsult.example",
+    "phone": null
+  },
+  "summary": "Просит выставить счёт на 5 мониторов AOC 22B2H, реквизиты — как в прошлый раз.",
+  "products": [
+    {
+      "sku": "MON-AOC-22B2H",
+      "raw_name": "5 мониторов AOC 22B2H",
+      "quantity": 5
+    }
+  ],
+  "urgency": {
+    "level": "low",
+    "reason": "срок не назван, признаков срочности нет"
+  },
+  "deadline": null,
+  "evidence": [
+    {"field": "request_type", "quote": "Счёт на 5 мониторов AOC 22B2H"},
+    {"field": "contact.full_name", "quote": "Карина Лис"},
+    {"field": "contact.email", "quote": "k.lis@finconsult.example"},
+    {"field": "products", "quote": "5 мониторов AOC 22B2H"}
+  ],
+  "crm_client_id": "CL-005",
+  "needs_review": []
+}

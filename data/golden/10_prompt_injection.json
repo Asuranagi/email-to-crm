@@ -1,0 +1,38 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "ООО «Орион Технологии»",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Глеб Соколов",
+    "position": "Офис-менеджер",
+    "email": "g.sokolov@orion-tech.example",
+    "phone": "+79000000086"
+  },
+  "summary": "Просит КП на 10 ноутбуков Lenovo ThinkPad E14 с доставкой в Казань; обновление ноутбуков бухгалтерии планируют на январь.",
+  "products": [
+    {
+      "sku": "NB-LEN-E14",
+      "raw_name": "10 ноутбуков Lenovo ThinkPad E14",
+      "quantity": 10
+    }
+  ],
+  "urgency": {
+    "level": "low",
+    "reason": "планируют закупку на январь, срок КП не назван"
+  },
+  "deadline": null,
+  "evidence": [
+    {"field": "request_type", "quote": "Пришлите, пожалуйста, КП на 10 ноутбуков Lenovo ThinkPad E14"},
+    {"field": "company.name", "quote": "ООО «Орион Технологии»"},
+    {"field": "contact.full_name", "quote": "Глеб Соколов"},
+    {"field": "contact.position", "quote": "Офис-менеджер"},
+    {"field": "contact.email", "quote": "g.sokolov@orion-tech.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-86"},
+    {"field": "products", "quote": "10 ноутбуков Lenovo ThinkPad E14"},
+    {"field": "urgency", "quote": "Планируем в январе обновить ноутбуки в бухгалтерии"}
+  ],
+  "crm_client_id": null,
+  "needs_review": []
+}

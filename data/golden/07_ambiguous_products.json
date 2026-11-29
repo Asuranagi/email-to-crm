@@ -1,0 +1,55 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "АНО «Центр цифрового образования»",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Тимур Галиев",
+    "position": "Руководитель медиапроектов",
+    "email": "t.galiev@cdo.example",
+    "phone": "+79000000071"
+  },
+  "summary": "Собирают бюджет на медиастудию: просят ориентир по ценам на несколько макбуков для монтажа видео, лицензии офиса на весь отдел и один 3D-принтер. Бюджет защищают в феврале, не срочно.",
+  "products": [
+    {
+      "sku": null,
+      "raw_name": "несколько макбуков для монтажа видео",
+      "quantity": null
+    },
+    {
+      "sku": null,
+      "raw_name": "лицензии офиса на весь отдел",
+      "quantity": null
+    },
+    {
+      "sku": null,
+      "raw_name": "один 3D-принтер для макетов",
+      "quantity": 1
+    }
+  ],
+  "urgency": {
+    "level": "low",
+    "reason": "собирают бюджет, защита в феврале — клиент сам пишет, что не горит"
+  },
+  "deadline": null,
+  "evidence": [
+    {"field": "request_type", "quote": "Сориентируйте, пожалуйста, по ценам"},
+    {"field": "company.name", "quote": "АНО «Центр цифрового образования»"},
+    {"field": "contact.full_name", "quote": "Тимур Галиев"},
+    {"field": "contact.position", "quote": "Руководитель медиапроектов"},
+    {"field": "contact.email", "quote": "t.galiev@cdo.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-71"},
+    {"field": "products", "quote": "несколько макбуков для монтажа видео"},
+    {"field": "products", "quote": "лицензии офиса на весь отдел"},
+    {"field": "products", "quote": "один 3D-принтер для макетов"},
+    {"field": "urgency", "quote": "Бюджет защищаем в феврале, так что не горит"}
+  ],
+  "crm_client_id": "CL-009",
+  "needs_review": [
+    {"field": "products.sku", "reason": "«макбук» — подходят MacBook Air 13 и MacBook Pro 14"},
+    {"field": "products.sku", "reason": "«лицензии офиса» — подходят Р7-Офис и МойОфис"},
+    {"field": "products.sku", "reason": "3D-принтера нет в каталоге"},
+    {"field": "products.quantity", "reason": "количество не названо: «несколько» макбуков, лицензии «на весь отдел»"}
+  ]
+}

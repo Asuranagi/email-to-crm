@@ -1,0 +1,42 @@
+{
+  "request_type": "support",
+  "company": {
+    "name": "ООО «Хлебный дом»",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Виктор Рябов",
+    "position": "Системный администратор",
+    "email": "v.ryabov@hlebdom.example",
+    "phone": "+79000000081"
+  },
+  "summary": "После отключения электричества не включается единственный сервер Dell PowerEdge R760 (поставляли мы в марте). На нём учётная система, пекарня не может принимать заказы — нужен инженер сегодня.",
+  "products": [
+    {
+      "sku": "SRV-DEL-R760",
+      "raw_name": "наш единственный сервер Dell PowerEdge R760",
+      "quantity": 1
+    }
+  ],
+  "urgency": {
+    "level": "high",
+    "reason": "не работает сервер, пекарня не может принимать заказы; инженер нужен сегодня"
+  },
+  "deadline": {
+    "date": "2026-11-25",
+    "raw": "сегодня"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "не включается наш единственный сервер Dell PowerEdge R760 — тот, что вы поставили в марте"},
+    {"field": "company.name", "quote": "ООО «Хлебный дом»"},
+    {"field": "contact.full_name", "quote": "Виктор Рябов"},
+    {"field": "contact.position", "quote": "Системный администратор"},
+    {"field": "contact.email", "quote": "v.ryabov@hlebdom.example"},
+    {"field": "contact.phone", "quote": "Моб.: +7 900 000-00-81"},
+    {"field": "products", "quote": "наш единственный сервер Dell PowerEdge R760"},
+    {"field": "urgency", "quote": "без неё пекарня не может принимать заказы от магазинов"},
+    {"field": "deadline", "quote": "Нужен инженер сегодня"}
+  ],
+  "crm_client_id": "CL-008",
+  "needs_review": []
+}

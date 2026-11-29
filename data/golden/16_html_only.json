@@ -1,0 +1,47 @@
+{
+  "request_type": "order",
+  "company": {
+    "name": "ООО «Агрохолдинг Колос»",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Сергей Пахомов",
+    "position": "Главный инженер",
+    "email": "s.pakhomov@kolos-agro.example",
+    "phone": "+79000000092"
+  },
+  "summary": "Согласовали КП от 20 ноября, просят выставить счёт на 6 коммутаторов Eltex MES2428 и 2 маршрутизатора MikroTik RB5009. Поставка на элеватор в Ейске до 7 декабря.",
+  "products": [
+    {
+      "sku": "NET-ELX-MES2428",
+      "raw_name": "Коммутатор Eltex MES2428",
+      "quantity": 6
+    },
+    {
+      "sku": "NET-MKT-RB5009",
+      "raw_name": "Маршрутизатор MikroTik RB5009",
+      "quantity": 2
+    }
+  ],
+  "urgency": {
+    "level": "medium",
+    "reason": "поставка до 7 декабря — через 6 рабочих дней"
+  },
+  "deadline": {
+    "date": "2026-12-07",
+    "raw": "до 7 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Просим выставить счёт на позиции ниже"},
+    {"field": "company.name", "quote": "ООО «Агрохолдинг Колос»"},
+    {"field": "contact.full_name", "quote": "Сергей Пахомов"},
+    {"field": "contact.position", "quote": "Главный инженер"},
+    {"field": "contact.email", "quote": "s.pakhomov@kolos-agro.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-92"},
+    {"field": "products", "quote": "Коммутатор Eltex MES2428 6 шт."},
+    {"field": "products", "quote": "Маршрутизатор MikroTik RB5009 2 шт."},
+    {"field": "deadline", "quote": "поставка на элеватор в Ейске до 7 декабря"}
+  ],
+  "crm_client_id": "CL-003",
+  "needs_review": []
+}

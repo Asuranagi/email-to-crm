@@ -34,7 +34,9 @@ def golden(email: Path) -> dict[str, Any]:
 def model_reply(card: dict[str, Any]) -> dict[str, Any]:
     """Что должна вернуть модель, чтобы после кода получилась эта карточка."""
     reply = {k: v for k, v in card.items() if k != "crm_client_id"}
-    reply["needs_review"] = [f for f in card["needs_review"] if f["reason"] not in CODE_REASONS]
+    reply["needs_review"] = [
+        f for f in card["needs_review"] if f["reason"] not in CODE_REASONS and f["field"] != "crm_client_id"
+    ]
     phone = card["contact"]["phone"]
     if phone:
         reply["contact"] = {**card["contact"], "phone": f"+7 {phone[2:5]} {phone[5:8]}-{phone[8:10]}-{phone[10:12]}"}

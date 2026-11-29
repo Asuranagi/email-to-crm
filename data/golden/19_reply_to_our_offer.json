@@ -1,0 +1,42 @@
+{
+  "request_type": "order",
+  "company": {
+    "name": "ИП Смирнов А. П.",
+    "inn": "004687496580"
+  },
+  "contact": {
+    "full_name": "Алексей Смирнов",
+    "position": null,
+    "email": "a.smirnov@smirnov-print.example",
+    "phone": "+79000000095"
+  },
+  "summary": "Согласовал наше КП и берёт 10 лицензий Р7-Офис; просит прислать счёт завтра до обеда, чтобы оплатить до выходных.",
+  "products": [
+    {
+      "sku": "LIC-R7-PRO",
+      "raw_name": "10 лицензий Р7",
+      "quantity": 10
+    }
+  ],
+  "urgency": {
+    "level": "high",
+    "reason": "счёт нужен завтра до обеда — 1 рабочий день"
+  },
+  "deadline": {
+    "date": "2026-11-27",
+    "raw": "завтра до обеда"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Согласовал, берём 10 лицензий Р7 по вашему КП"},
+    {"field": "company.name", "quote": "ИП Смирнов А. П."},
+    {"field": "company.inn", "quote": "ИНН 004687496580"},
+    {"field": "contact.full_name", "quote": "Алексей Смирнов"},
+    {"field": "contact.email", "quote": "a.smirnov@smirnov-print.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-95"},
+    {"field": "products", "quote": "10 лицензий Р7"},
+    {"field": "urgency", "quote": "хочу оплатить до выходных"},
+    {"field": "deadline", "quote": "счёт завтра до обеда"}
+  ],
+  "crm_client_id": "CL-012",
+  "needs_review": []
+}

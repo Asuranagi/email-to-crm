@@ -261,12 +261,29 @@ def _smtp_copy(path: Path) -> bytes:
     return out.getvalue()
 
 
+# Скрипт переносит адрес клиента в Reply-To, а при Reply-To домен важнее ИНН:
+# при конфликте ИНН и домена в живом демо побеждает домен.
+DEMO_CLIENT_DIFFERS = {
+    "13_conflict_inn_domain": ("CL-005", "домен почты указывает на CL-005, а ИНН — на CL-001"),
+}
+
+
 def test_emails_sent_by_script_give_golden_cards(demo, configured_api):
     configured_api.state.llm = LlmByEmail(*EMAILS)
     use_inbox(*(_smtp_copy(p) for p in EMAILS))
 
-    body = demo.post("/inbox/sync").json()
-    assert (len(body["saved"]), body["failed"]) == (len(EMAILS), [])
-    cards = {r["email"]["subject"]: r["card"] for r in (demo.get(f"/cards/{s['id']}").json() for s in body["saved"])}
+    saved, failed = [], []
+    while True:
+        body = demo.post("/inbox/sync").json()
+        saved, failed = saved + body["saved"], failed + body["failed"]
+        if not body["saved"]:
+            break
+    assert (len(saved), failed) == (len(EMAILS), [])
+    cards = {r["email"]["subject"]: r["card"] for r in (demo.get(f"/cards/{s['id']}").json() for s in saved)}
     for path in EMAILS:
-        assert cards[mail.describe(path.read_bytes())["subject"]] == golden(path), path.stem
+        expected = golden(path)
+        if path.stem in DEMO_CLIENT_DIFFERS:
+            client_id, reason = DEMO_CLIENT_DIFFERS[path.stem]
+            expected["crm_client_id"] = client_id
+            expected["needs_review"] = [{"field": "crm_client_id", "reason": reason}]
+        assert cards[mail.describe(path.read_bytes())["subject"]] == expected, path.stem

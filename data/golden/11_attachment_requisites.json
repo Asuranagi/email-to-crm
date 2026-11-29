@@ -1,0 +1,38 @@
+{
+  "request_type": "order",
+  "company": {
+    "name": "ООО «Медиагруппа Ракурс»",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Ольга Миронова",
+    "position": "Финансовый менеджер",
+    "email": "o.mironova@rakurs-media.example",
+    "phone": "+79000000087"
+  },
+  "summary": "Просит выставить счёт по спецификации; спецификация и реквизиты — во вложении. Счёт нужен до 4 декабря, чтобы оплатить в этом месяце.",
+  "products": [],
+  "urgency": {
+    "level": "medium",
+    "reason": "счёт нужен до 4 декабря — через 6 рабочих дней"
+  },
+  "deadline": {
+    "date": "2026-12-04",
+    "raw": "до 4 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Выставьте, пожалуйста, счёт по спецификации"},
+    {"field": "company.name", "quote": "ООО «Медиагруппа Ракурс»"},
+    {"field": "contact.full_name", "quote": "Ольга Миронова"},
+    {"field": "contact.position", "quote": "Финансовый менеджер"},
+    {"field": "contact.email", "quote": "o.mironova@rakurs-media.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-87"},
+    {"field": "urgency", "quote": "он нужен до 4 декабря, чтобы мы успели оплатить в этом месяце"},
+    {"field": "deadline", "quote": "он нужен до 4 декабря"}
+  ],
+  "crm_client_id": null,
+  "needs_review": [
+    {"field": "company", "reason": "данные во вложении: реквизиты в файле, ИНН в тексте письма нет"},
+    {"field": "products", "reason": "данные во вложении: позиции в спецификации"}
+  ]
+}

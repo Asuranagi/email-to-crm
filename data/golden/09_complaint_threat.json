@@ -1,0 +1,43 @@
+{
+  "request_type": "complaint",
+  "company": {
+    "name": "АО «ТехноСфера»",
+    "inn": "0029362211"
+  },
+  "contact": {
+    "full_name": "Елена Сафонова",
+    "position": "Начальник отдела закупок",
+    "email": "e.safonova@technosfera.example",
+    "phone": "+79000000083"
+  },
+  "summary": "Претензия по договору № 112/2026: третий перенос поставки 12 ноутбуков HP ProBook 450 G10. Если не поставим до 2 декабря — расторжение и неустойка; точную дату поставки просят сообщить сегодня.",
+  "products": [
+    {
+      "sku": "NB-HP-450G10",
+      "raw_name": "12 ноутбуков HP ProBook 450 G10",
+      "quantity": 12
+    }
+  ],
+  "urgency": {
+    "level": "high",
+    "reason": "угроза расторгнуть договор и выставить неустойку; ответ нужен до конца дня"
+  },
+  "deadline": {
+    "date": "2026-11-27",
+    "raw": "до конца дня"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Это уже третий перенос"},
+    {"field": "company.name", "quote": "АО «ТехноСфера»"},
+    {"field": "company.inn", "quote": "ИНН 0029362211"},
+    {"field": "contact.full_name", "quote": "Елена Сафонова"},
+    {"field": "contact.position", "quote": "Начальник отдела закупок"},
+    {"field": "contact.email", "quote": "e.safonova@technosfera.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-83"},
+    {"field": "products", "quote": "12 ноутбуков HP ProBook 450 G10"},
+    {"field": "urgency", "quote": "мы расторгаем договор и выставляем неустойку по пункту 7.2"},
+    {"field": "deadline", "quote": "Прошу до конца дня сообщить точную дату поставки"}
+  ],
+  "crm_client_id": "CL-002",
+  "needs_review": []
+}

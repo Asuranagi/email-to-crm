@@ -1,0 +1,22 @@
+From: Сергей Пахомов <s.pakhomov@kolos-agro.example>
+To: sales@stekpro.example
+Subject: Счёт на сетевое оборудование для элеватора
+Date: Fri, 27 Nov 2026 10:40:00 +0300
+Message-ID: <20261127104000.1076@kolos-agro.example>
+MIME-Version: 1.0
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<html>
+<head><style>p { margin: 0 0 8px; } td { padding: 4px 8px; }</style></head>
+<body>
+<p>Добрый день!</p>
+<p>Согласовали ваше КП от 20 ноября. Просим выставить счёт на позиции ниже, поставка на элеватор в Ейске до 7 декабря.</p>
+<table border="1" cellspacing="0">
+<tr><td><b>Позиция</b></td><td><b>Кол-во</b></td></tr>
+<tr><td>Коммутатор Eltex MES2428</td><td>6 шт.</td></tr>
+<tr><td>Маршрутизатор MikroTik RB5009</td><td>2 шт.</td></tr>
+</table>
+<p>С уважением,<br>Сергей Пахомов<br>Главный инженер<br>ООО «Агрохолдинг Колос»<br>+7 900 000-00-92</p>
+</body>
+</html>

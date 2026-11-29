@@ -1,0 +1,39 @@
+From: =?utf-8?b?0J7Qu9GM0LPQsCDQnNC40YDQvtC90L7QstCw?=
+ <o.mironova@rakurs-media.example>
+To: sales@stekpro.example
+Subject: =?utf-8?b?0KHRh9GR0YIg0L/QviDRgdC/0LXRhtC40YTQuNC60LDRhtC40Lg=?=
+Date: Thu, 26 Nov 2026 13:20:00 +0300
+Message-ID: <20261126132000.6521@rakurs-media.example>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============6691694919896980707=="
+
+--===============6691694919896980707==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Добрый день!
+
+Во вложении спецификация и реквизиты нашей компании. Выставьте, пожалуйста, счёт по спецификации — он нужен до 4 декабря, чтобы мы успели оплатить в этом месяце.
+
+Ольга Миронова
+Финансовый менеджер
+ООО «Медиагруппа Ракурс»
++7 900 000-00-87
+
+--===============6691694919896980707==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="specification.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJSB0ZXN0IGF0dGFjaG1lbnQ6IHNwZWNpZmljYXRpb24ucGRmCiUlRU9GCg==
+
+--===============6691694919896980707==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="requisites.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJSB0ZXN0IGF0dGFjaG1lbnQ6IHJlcXVpc2l0ZXMucGRmCiUlRU9GCg==
+
+--===============6691694919896980707==--

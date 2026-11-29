@@ -1,0 +1,23 @@
+{
+  "request_type": "not_lead",
+  "company": null,
+  "contact": {
+    "full_name": null,
+    "position": null,
+    "email": "events@itforum.example",
+    "phone": null
+  },
+  "summary": "Рассылка ИТ-Форума: приглашение на бесплатный вебинар об импортозамещении ИТ-инфраструктуры 3 декабря.",
+  "products": [],
+  "urgency": {
+    "level": "low",
+    "reason": "не заявка — рекламная рассылка"
+  },
+  "deadline": null,
+  "evidence": [
+    {"field": "request_type", "quote": "Вы получили это письмо, потому что подписаны на рассылку ИТ-Форума"},
+    {"field": "contact.email", "quote": "events@itforum.example"}
+  ],
+  "crm_client_id": null,
+  "needs_review": []
+}

@@ -1,11 +1,12 @@
 import re
-from email import message_from_bytes, policy
 from pathlib import Path
 
 import pytest
 
 from extractor import resources
 from extractor.checks import is_valid_inn
+from extractor.parsing import parse_eml
+from extractor.prompting import render_email
 from extractor.schemas import CrmCard
 
 DATA_DIR = Path(__file__).parent.parent / "data"
@@ -14,9 +15,7 @@ GOLDEN = sorted((DATA_DIR / "golden").glob("*.json"))
 
 
 def _email_text(path: Path) -> str:
-    msg = message_from_bytes(path.read_bytes(), policy=policy.default)
-    body = msg.get_body(preferencelist=("plain",)).get_content()
-    return "\n".join([str(msg["From"]), str(msg["Reply-To"] or ""), str(msg["Subject"]), body])
+    return render_email(parse_eml(path.read_bytes()))
 
 
 def _normalize(text: str) -> str:
@@ -53,6 +52,7 @@ def test_golden_card_is_consistent(email):
 def test_no_real_contacts_in_test_data():
     files = [*EMAILS, *GOLDEN, resources.DICTIONARIES_DIR / "clients.csv"]
     text = "\n".join(p.read_text(encoding="utf-8") for p in files)
+    text += "\n".join(_email_text(p) for p in EMAILS)
     for domain in re.findall(r"[\w.+-]+@([\w-]+(?:\.[\w-]+)+)", text):
         assert domain.endswith(".example"), domain
     for phone in re.findall(r"\+7[\d\s()-]{10,}", text):

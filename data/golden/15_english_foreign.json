@@ -1,0 +1,47 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "Nordlight Solutions GmbH",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Lukas Becker",
+    "position": "Office Manager",
+    "email": "l.becker@nordlight.example",
+    "phone": "+79000000091"
+  },
+  "summary": "Просит КП на 8 MacBook Pro 14 (M4 Pro) и 8 мониторов Dell P2425H для нового офиса в Москве, поставка до 18 декабря. Письмо на английском, КП просят по возможности на английском.",
+  "products": [
+    {
+      "sku": "NB-APL-MBP14",
+      "raw_name": "8 x MacBook Pro 14 (M4 Pro)",
+      "quantity": 8
+    },
+    {
+      "sku": "MON-DEL-P2425H",
+      "raw_name": "8 x Dell 24\" monitors (P2425H)",
+      "quantity": 8
+    }
+  ],
+  "urgency": {
+    "level": "low",
+    "reason": "срок — 18 декабря, больше 10 рабочих дней"
+  },
+  "deadline": {
+    "date": "2026-12-18",
+    "raw": "by December 18"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "would like to receive a quote"},
+    {"field": "company.name", "quote": "Nordlight Solutions GmbH"},
+    {"field": "contact.full_name", "quote": "Lukas Becker"},
+    {"field": "contact.position", "quote": "Office Manager"},
+    {"field": "contact.email", "quote": "l.becker@nordlight.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-91"},
+    {"field": "products", "quote": "8 x MacBook Pro 14 (M4 Pro)"},
+    {"field": "products", "quote": "8 x Dell 24\" monitors (P2425H)"},
+    {"field": "deadline", "quote": "Delivery is needed by December 18"}
+  ],
+  "crm_client_id": null,
+  "needs_review": []
+}

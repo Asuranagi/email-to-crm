@@ -1,0 +1,45 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "ООО «Вектор Строй»",
+    "inn": "0038172640"
+  },
+  "contact": {
+    "full_name": "Павел Гончаров",
+    "position": "Начальник ИТ-отдела",
+    "email": "p.goncharov@vektor-stroy.example",
+    "phone": "+79000000096"
+  },
+  "summary": "Срочно просит КП на 30 лицензий Astra Linux Special Edition и 30 лицензий Kaspersky Endpoint Security на год — переводят офис на российское ПО. Срок не назван.",
+  "products": [
+    {
+      "sku": "LIC-AST-SE",
+      "raw_name": "30 лицензий Astra Linux Special Edition",
+      "quantity": 30
+    },
+    {
+      "sku": "LIC-KAS-KESB",
+      "raw_name": "30 лицензий Kaspersky Endpoint Security на год",
+      "quantity": 30
+    }
+  ],
+  "urgency": {
+    "level": "medium",
+    "reason": "«срочно» без срока и без причины"
+  },
+  "deadline": null,
+  "evidence": [
+    {"field": "request_type", "quote": "Срочно нужно КП на 30 лицензий Astra Linux Special Edition"},
+    {"field": "company.name", "quote": "ООО «Вектор Строй»"},
+    {"field": "company.inn", "quote": "ИНН 0038172640"},
+    {"field": "contact.full_name", "quote": "Павел Гончаров"},
+    {"field": "contact.position", "quote": "Начальник ИТ-отдела"},
+    {"field": "contact.email", "quote": "p.goncharov@vektor-stroy.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-96"},
+    {"field": "products", "quote": "30 лицензий Astra Linux Special Edition"},
+    {"field": "products", "quote": "30 лицензий Kaspersky Endpoint Security на год"},
+    {"field": "urgency", "quote": "Срочно нужно КП"}
+  ],
+  "crm_client_id": null,
+  "needs_review": []
+}

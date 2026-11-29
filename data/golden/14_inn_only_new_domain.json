@@ -1,0 +1,43 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "ГБУЗ «Городская больница № 7»",
+    "inn": "0056184399"
+  },
+  "contact": {
+    "full_name": "Лариса Ковалёва",
+    "position": "Заведующая отделом информатизации",
+    "email": "l.kovaleva@gb7-med.example",
+    "phone": "+79000000090"
+  },
+  "summary": "Просит КП на продление сервисного контракта NBD на 2 сервера ещё на год на тех же условиях, текущий заканчивается 15 декабря. КП нужно до 9 декабря. Больница перешла на новый почтовый домен.",
+  "products": [
+    {
+      "sku": "SVC-NBD-1Y",
+      "raw_name": "сервисный контракт NBD на наши 2 сервера",
+      "quantity": 2
+    }
+  ],
+  "urgency": {
+    "level": "medium",
+    "reason": "КП нужно до 9 декабря — через 10 рабочих дней; контракт заканчивается 15 декабря"
+  },
+  "deadline": {
+    "date": "2026-12-09",
+    "raw": "до 9 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Просим прислать КП на продление ещё на год"},
+    {"field": "company.name", "quote": "ГБУЗ «Городская больница № 7»"},
+    {"field": "company.inn", "quote": "ИНН 0056184399"},
+    {"field": "contact.full_name", "quote": "Лариса Ковалёва"},
+    {"field": "contact.position", "quote": "Заведующая отделом информатизации"},
+    {"field": "contact.email", "quote": "l.kovaleva@gb7-med.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-90"},
+    {"field": "products", "quote": "сервисный контракт NBD на наши 2 сервера"},
+    {"field": "urgency", "quote": "заканчивается 15 декабря"},
+    {"field": "deadline", "quote": "КП нужно до 9 декабря"}
+  ],
+  "crm_client_id": "CL-004",
+  "needs_review": []
+}

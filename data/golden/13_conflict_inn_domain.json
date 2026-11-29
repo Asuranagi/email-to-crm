@@ -1,0 +1,44 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "ООО «Северный ветер»",
+    "inn": "0074390355"
+  },
+  "contact": {
+    "full_name": "Марат Юсупов",
+    "position": "Консультант по закупкам",
+    "email": "m.yusupov@finconsult.example",
+    "phone": "+79000000089"
+  },
+  "summary": "«Финконсалт» закупает для клиента ООО «Северный ветер» и просит КП на 20 мониторов Samsung 27 дюймов, поставка до конца декабря. Договор — на «Северный ветер», переписка — с «Финконсалтом».",
+  "products": [
+    {
+      "sku": "MON-SAM-S27",
+      "raw_name": "20 мониторов Samsung 27 дюймов",
+      "quantity": 20
+    }
+  ],
+  "urgency": {
+    "level": "low",
+    "reason": "срок — до конца декабря, больше 10 рабочих дней"
+  },
+  "deadline": {
+    "date": "2026-12-31",
+    "raw": "до конца декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Пришлите, пожалуйста, КП"},
+    {"field": "company.name", "quote": "ООО «Северный ветер», ИНН 0074390355"},
+    {"field": "company.inn", "quote": "ИНН 0074390355"},
+    {"field": "contact.full_name", "quote": "Марат Юсупов"},
+    {"field": "contact.position", "quote": "Консультант по закупкам"},
+    {"field": "contact.email", "quote": "m.yusupov@finconsult.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-89"},
+    {"field": "products", "quote": "20 мониторов Samsung 27 дюймов"},
+    {"field": "deadline", "quote": "до конца декабря"}
+  ],
+  "crm_client_id": "CL-001",
+  "needs_review": [
+    {"field": "crm_client_id", "reason": "ИНН указывает на CL-001, а домен почты — на CL-005"}
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "request_type": "other",
+  "company": {
+    "name": "ООО «Логистический центр Восток»",
+    "inn": "0007452207"
+  },
+  "contact": {
+    "full_name": "Татьяна Жукова",
+    "position": "Главный бухгалтер",
+    "email": "t.zhukova@lc-vostok.example",
+    "phone": "+79000000097"
+  },
+  "summary": "Просит акт сверки взаиморасчётов за III квартал 2026 года и закрывающие документы по счёту № 318 от 2 ноября, нужно до 10 декабря для отчётности.",
+  "products": [],
+  "urgency": {
+    "level": "medium",
+    "reason": "документы нужны до 10 декабря — через 9 рабочих дней"
+  },
+  "deadline": {
+    "date": "2026-12-10",
+    "raw": "до 10 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Пришлите, пожалуйста, акт сверки взаиморасчётов за III квартал 2026 года"},
+    {"field": "company.name", "quote": "ООО «Логистический центр Восток»"},
+    {"field": "company.inn", "quote": "ИНН 0007452207"},
+    {"field": "contact.full_name", "quote": "Татьяна Жукова"},
+    {"field": "contact.position", "quote": "Главный бухгалтер"},
+    {"field": "contact.email", "quote": "t.zhukova@lc-vostok.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-97"},
+    {"field": "deadline", "quote": "Нужно до 10 декабря"}
+  ],
+  "crm_client_id": "CL-010",
+  "needs_review": []
+}

@@ -1,0 +1,50 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "ООО «КамаПрибор»",
+    "inn": null
+  },
+  "contact": {
+    "full_name": "Руслан Хабибуллин",
+    "position": "Инженер ИТ-отдела",
+    "email": "r.khabibullin@kamapribor.example",
+    "phone": "+79000000088"
+  },
+  "summary": "Просит КП на продление 15 лицензий Kaspersky Endpoint Security на год до 4 декабря, текущие истекают 20 декабря. Второй вопрос — на 3 рабочих местах не активируется Astra Linux.",
+  "products": [
+    {
+      "sku": "LIC-KAS-KESB",
+      "raw_name": "15 лицензий Kaspersky Endpoint Security на год",
+      "quantity": 15
+    },
+    {
+      "sku": "LIC-AST-SE",
+      "raw_name": "Astra Linux",
+      "quantity": 3
+    }
+  ],
+  "urgency": {
+    "level": "medium",
+    "reason": "КП нужно до 4 декабря — через 7 рабочих дней; лицензии истекают 20 декабря"
+  },
+  "deadline": {
+    "date": "2026-12-04",
+    "raw": "до 4 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Пришлите, пожалуйста, КП на продление"},
+    {"field": "company.name", "quote": "ООО «КамаПрибор»"},
+    {"field": "contact.full_name", "quote": "Руслан Хабибуллин"},
+    {"field": "contact.position", "quote": "Инженер ИТ-отдела"},
+    {"field": "contact.email", "quote": "r.khabibullin@kamapribor.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-88"},
+    {"field": "products", "quote": "15 лицензий Kaspersky Endpoint Security на год"},
+    {"field": "products", "quote": "На 3 рабочих местах, которые вы настраивали в октябре, не активируется Astra Linux"},
+    {"field": "urgency", "quote": "Текущие лицензии Касперского истекают 20 декабря"},
+    {"field": "deadline", "quote": "КП нужно до 4 декабря"}
+  ],
+  "crm_client_id": "CL-011",
+  "needs_review": [
+    {"field": "request_type", "reason": "два запроса: КП на продление Kaspersky и техподдержка — не активируется Astra Linux"}
+  ]
+}
