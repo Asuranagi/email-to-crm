@@ -31,6 +31,8 @@ def test_reply_to_equal_to_sender_is_not_distinct():
 
 def test_auto_submitted_header():
     assert parse_eml((EMAILS_DIR / "05_autoreply_not_lead.eml").read_bytes()).auto_submitted
+    # Ловушка: заявка с формы сайта тоже автоматическая, но это заказ, а не автоответ.
+    assert parse_eml((EMAILS_DIR / "06_site_form_reply_to.eml").read_bytes()).auto_submitted
 
 
 def test_html_only_eml_is_converted_to_text():

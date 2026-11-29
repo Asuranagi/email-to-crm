@@ -79,7 +79,17 @@ def test_reply_to_is_shown_to_model_only_when_it_differs():
     assert user["content"].startswith(f"От: Сайт СтекПро <noreply@stekpro.example>\nОтветить: {reply_to}\nКому:")
 
     _, llm = _run(EMAILS[0], model_reply(golden(EMAILS[0])))
-    assert "Ответить:" not in llm.calls[0][0]["content"] + llm.calls[0][1]["content"]
+    system, user = llm.calls[0]
+    assert "\n- Ответить:" not in system["content"] and "Ответить:" not in user["content"]
+
+
+def test_auto_submitted_hint_does_not_decide_type():
+    _, llm = _run(SITE_FORM, model_reply(golden(SITE_FORM)))
+    hint = next(line for line in llm.calls[0][0]["content"].splitlines() if "Auto-Submitted" in line)
+    assert "заявки с сайта" in hint and "определяй по содержанию" in hint
+
+    _, llm = _run(EMAILS[0], model_reply(golden(EMAILS[0])))
+    assert "Auto-Submitted" not in llm.calls[0][0]["content"]
 
 
 def test_client_is_found_by_reply_to_even_if_model_picks_noreply():
