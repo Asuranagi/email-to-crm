@@ -1,5 +1,6 @@
 .env
 demo_data/
+outputs/
 .venv/
 __pycache__/
 .pytest_cache/
