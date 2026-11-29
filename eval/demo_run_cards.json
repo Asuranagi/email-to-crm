@@ -1,0 +1,1743 @@
+[
+  {
+    "email": "01_new_client_quote",
+    "subject": "Запрос КП: ноутбуки и мониторы для нового офиса",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ООО «Гранит Девелопмент»",
+        "inn": "0055292578"
+      },
+      "contact": {
+        "full_name": "Ольга Дроздова",
+        "position": "Руководитель административно-хозяйственного отдела",
+        "email": "o.drozdova@granit-dev.example",
+        "phone": "+79000000011"
+      },
+      "summary": "Просит КП на 25 ноутбуков ThinkPad E14, 25 мониторов 27 дюймов и 2 широкоформатных монитора для нового офиса в Твери, КП нужно до 4 декабря.",
+      "products": [
+        {
+          "sku": "NB-LEN-E14",
+          "raw_name": "Ноутбуки Lenovo ThinkPad E14 (Core i5, 16 ГБ, 512 ГБ)",
+          "quantity": 25
+        },
+        {
+          "sku": "MON-SAM-S27",
+          "raw_name": "Мониторы 27 дюймов",
+          "quantity": 25
+        },
+        {
+          "sku": "MON-LG-34WQ",
+          "raw_name": "Широкоформатные мониторы для переговорной",
+          "quantity": 2
+        }
+      ],
+      "urgency": {
+        "level": "medium",
+        "reason": "срок — КП до 4 декабря, это 8 рабочих дней от даты письма"
+      },
+      "deadline": {
+        "date": "2026-12-04",
+        "raw": "до 4 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Просим подготовить коммерческое предложение на поставку"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Гранит Девелопмент»"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0055292578"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Ольга Дроздова"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Руководитель административно-хозяйственного отдела"
+        },
+        {
+          "field": "contact.email",
+          "quote": "o.drozdova@granit-dev.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "Моб.: +7 900 000-00-11"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Ноутбуки Lenovo ThinkPad E14 (Core i5, 16 ГБ, 512 ГБ) — 25 шт."
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Мониторы 27 дюймов — 25 шт."
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Широкоформатные мониторы для переговорной — 2 шт."
+        },
+        {
+          "field": "urgency.level",
+          "quote": "Коммерческое предложение просим прислать до 4 декабря"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "до 4 декабря"
+        }
+      ],
+      "crm_client_id": null,
+      "needs_review": []
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9721,
+      "completion_tokens": 2935,
+      "cost_usd": 0.0024396,
+      "llm_ms": 12924,
+      "total_ms": 12926
+    }
+  },
+  {
+    "email": "02_existing_client_informal",
+    "subject": "касперский",
+    "card": {
+      "request_type": "quote",
+      "company": null,
+      "contact": {
+        "full_name": "Сергей Котов",
+        "position": null,
+        "email": "s.kotov@hlebdom.example",
+        "phone": null
+      },
+      "summary": "Просит посчитать стоимость продления Kaspersky Endpoint Security на все компьютеры; текущая лицензия заканчивается 10 декабря.",
+      "products": [
+        {
+          "sku": "LIC-KAS-KESB",
+          "raw_name": "касперский",
+          "quantity": null
+        }
+      ],
+      "urgency": {
+        "level": "medium",
+        "reason": "лицензия истекает 10 декабря, то есть меньше чем через месяц"
+      },
+      "deadline": null,
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "посчитайте сколько выйдет плз"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Сергей Котов"
+        },
+        {
+          "field": "contact.email",
+          "quote": "s.kotov@hlebdom.example"
+        },
+        {
+          "field": "products.sku",
+          "quote": "у нас касперский кончается 10 декабря"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "касперский"
+        },
+        {
+          "field": "urgency.level",
+          "quote": "у нас касперский кончается 10 декабря"
+        }
+      ],
+      "crm_client_id": "CL-008",
+      "needs_review": [
+        {
+          "field": "products.quantity",
+          "reason": "количество не названо, указано «на все компы»"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9321,
+      "completion_tokens": 1723,
+      "cost_usd": 0.0017936,
+      "llm_ms": 9485,
+      "total_ms": 9504
+    }
+  },
+  {
+    "email": "04_implicit_urgency_bad_inn",
+    "subject": "Вайфай для склада в Красноярске",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ООО «Логистический центр Восток»",
+        "inn": "0007542207"
+      },
+      "contact": {
+        "full_name": "Денис Аксёнов",
+        "position": "Руководитель проекта открытия филиала",
+        "email": "d.aksenov@lc-vostok.example",
+        "phone": "+79000000041"
+      },
+      "summary": "Открывают филиал в Красноярске, нужно подобрать точки доступа Wi-Fi на склад около 2000 м², оборудование нужно до четверга, монтажники заходят в пятницу.",
+      "products": [
+        {
+          "sku": null,
+          "raw_name": "точки доступа",
+          "quantity": null
+        }
+      ],
+      "urgency": {
+        "level": "high",
+        "reason": "срыв запуска филиала, оборудование нужно до четверга (3 рабочих дня)"
+      },
+      "deadline": {
+        "date": "2026-11-26",
+        "raw": "до четверга"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "подскажите сами, мы не спецы"
+        },
+        {
+          "field": "company",
+          "quote": "ООО «Логистический центр Восток»"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Логистический центр Восток»"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0007542207"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Денис Аксёнов"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Руководитель проекта открытия филиала"
+        },
+        {
+          "field": "contact.email",
+          "quote": "d.aksenov@lc-vostok.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-41"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "какие-то точки доступа, а какие и сколько"
+        },
+        {
+          "field": "urgency",
+          "quote": "сорвётся запуск филиала"
+        },
+        {
+          "field": "deadline",
+          "quote": "до четверга"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "до четверга"
+        }
+      ],
+      "crm_client_id": "CL-010",
+      "needs_review": [
+        {
+          "field": "company.inn",
+          "reason": "ИНН не проходит контрольную сумму"
+        },
+        {
+          "field": "products.sku",
+          "reason": "точка доступа без модели: подходят Ubiquiti UniFi U6 Pro и Eltex WEP-3ax"
+        },
+        {
+          "field": "products.quantity",
+          "reason": "количество точек не названо, клиент просит подобрать сами"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9550,
+      "completion_tokens": 2225,
+      "cost_usd": 0.0020675,
+      "llm_ms": 11356,
+      "total_ms": 11359
+    }
+  },
+  {
+    "email": "05_autoreply_not_lead",
+    "subject": "Автоматический ответ: Счёт № 1847 от 26.11.2026",
+    "card": {
+      "request_type": "not_lead",
+      "company": null,
+      "contact": {
+        "full_name": "Анна Ветрова",
+        "position": "Менеджер по закупкам",
+        "email": "a.vetrova@severveter.example",
+        "phone": null
+      },
+      "summary": "Автоответ: Анна Ветрова в отпуске с 23 ноября по 4 декабря, по вопросам закупок и оплаты счетов предлагает обращаться к Павлу Зимину.",
+      "products": [],
+      "urgency": {
+        "level": "low",
+        "reason": "автоответ, письмо не требует работы менеджера"
+      },
+      "deadline": null,
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Я в отпуске с 23 ноября по 4 декабря, доступа к почте не будет."
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Анна Ветрова"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Менеджер по закупкам"
+        },
+        {
+          "field": "contact.email",
+          "quote": "a.vetrova@severveter.example"
+        }
+      ],
+      "crm_client_id": "CL-001",
+      "needs_review": []
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9528,
+      "completion_tokens": 938,
+      "cost_usd": 0.0014218,
+      "llm_ms": 5257,
+      "total_ms": 5260
+    }
+  },
+  {
+    "email": "06_site_form_reply_to",
+    "subject": "Новая заявка с сайта: форма «Купить»",
+    "card": {
+      "request_type": "order",
+      "company": {
+        "name": "ООО «Студия Пиксель»",
+        "inn": null
+      },
+      "contact": {
+        "full_name": "Марина Осипова",
+        "position": null,
+        "email": "m.osipova@pixel-studio.example",
+        "phone": "+79000000061"
+      },
+      "summary": "Просит выставить счёт на 4 ноутбука MacBook Air 13 и 4 монитора Dell 24 дюйма (P2425H) для новых дизайнеров, получить до 18 декабря.",
+      "products": [
+        {
+          "sku": "NB-APL-MBA13",
+          "raw_name": "MacBook Air 13",
+          "quantity": 4
+        },
+        {
+          "sku": "MON-DEL-P2425H",
+          "raw_name": "4 монитора Dell 24 дюйма (P2425H)",
+          "quantity": 4
+        }
+      ],
+      "urgency": {
+        "level": "low",
+        "reason": "срок — до 18 декабря, больше 10 рабочих дней; признаков срочности нет"
+      },
+      "deadline": {
+        "date": "2026-12-18",
+        "raw": "до 18 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Выставьте, пожалуйста, счёт на ООО «Студия Пиксель»"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Студия Пиксель»"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Имя: Марина Осипова"
+        },
+        {
+          "field": "contact.email",
+          "quote": "E-mail: m.osipova@pixel-studio.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "Телефон: +7 900 000-00-61"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Нужны 4 ноутбука MacBook Air 13"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "Нужны 4 ноутбука MacBook Air 13"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "4 монитора Dell 24 дюйма (P2425H)"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "4 монитора Dell 24 дюйма (P2425H)"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "до 18 декабря"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "до 18 декабря"
+        }
+      ],
+      "crm_client_id": "CL-006",
+      "needs_review": []
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9689,
+      "completion_tokens": 2121,
+      "cost_usd": 0.0020294,
+      "llm_ms": 8769,
+      "total_ms": 8773
+    }
+  },
+  {
+    "email": "07_ambiguous_products",
+    "subject": "Техника для медиастудии — прикидываем бюджет",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "АНО «Центр цифрового образования»",
+        "inn": null
+      },
+      "contact": {
+        "full_name": "Тимур Галиев",
+        "position": "Руководитель медиапроектов",
+        "email": "t.galiev@cdo.example",
+        "phone": "+79000000071"
+      },
+      "summary": "Просит примерные цены для бюджета медиастудии, которую откроют в следующем году: макбуки для монтажа видео, лицензии офиса на весь отдел и один 3D-принтер. Бюджет защищают в феврале.",
+      "products": [
+        {
+          "sku": null,
+          "raw_name": "несколько макбуков для монтажа видео",
+          "quantity": null
+        },
+        {
+          "sku": null,
+          "raw_name": "лицензии офиса на весь отдел",
+          "quantity": null
+        },
+        {
+          "sku": null,
+          "raw_name": "один 3D-принтер для макетов",
+          "quantity": 1
+        }
+      ],
+      "urgency": {
+        "level": "low",
+        "reason": "срок не назван, клиент собирает бюджет на следующий год — признаков срочности нет"
+      },
+      "deadline": null,
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "сориентируйте, пожалуйста, по ценам"
+        },
+        {
+          "field": "company.name",
+          "quote": "АНО «Центр цифрового образования»"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Тимур Галиев"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Руководитель медиапроектов"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-71"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "несколько макбуков для монтажа видео"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "лицензии офиса на весь отдел"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "один 3D-принтер для макетов"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "один 3D-принтер для макетов"
+        }
+      ],
+      "crm_client_id": "CL-009",
+      "needs_review": [
+        {
+          "field": "products.sku",
+          "reason": "подходят две позиции — MacBook Air 13 и MacBook Pro 14, модель не названа"
+        },
+        {
+          "field": "products.quantity",
+          "reason": "количество «несколько» не указано цифрой"
+        },
+        {
+          "field": "products.sku",
+          "reason": "лицензии офиса на весь отдел — подходят Р7-Офис и МойОфис, количество не указано"
+        },
+        {
+          "field": "products.quantity",
+          "reason": "«на весь отдел» — число рабочих мест не названо"
+        },
+        {
+          "field": "products.sku",
+          "reason": "3D-принтер нет в каталоге"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9482,
+      "completion_tokens": 2016,
+      "cost_usd": 0.0019562,
+      "llm_ms": 8569,
+      "total_ms": 8572
+    }
+  },
+  {
+    "email": "08_support_server_down",
+    "subject": "СРОЧНО: не включается сервер, пекарня стоит",
+    "card": {
+      "request_type": "support",
+      "company": {
+        "name": "ООО «Хлебный дом»",
+        "inn": null
+      },
+      "contact": {
+        "full_name": "Виктор Рябов",
+        "position": "Системный администратор",
+        "email": "v.ryabov@hlebdom.example",
+        "phone": "+79000000081"
+      },
+      "summary": "Не включается единственный сервер Dell PowerEdge R760 после отключения электричества, на нём учётная система. Нужен инженер сегодня, иначе сорвутся утренние отгрузки.",
+      "products": [
+        {
+          "sku": "SRV-DEL-R760",
+          "raw_name": "Dell PowerEdge R760",
+          "quantity": 1
+        }
+      ],
+      "urgency": {
+        "level": "high",
+        "reason": "остановилась работа: не включается сервер с учётной системой, пекарня не может принимать заказы; нужен инженер сегодня"
+      },
+      "deadline": {
+        "date": "2026-11-25",
+        "raw": "Нужен инженер сегодня"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "не включается наш единственный сервер Dell PowerEdge R760"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Хлебный дом»"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Виктор Рябов"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Системный администратор"
+        },
+        {
+          "field": "contact.email",
+          "quote": "v.ryabov@hlebdom.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "Моб.: +7 900 000-00-81"
+        },
+        {
+          "field": "products.sku",
+          "quote": "Dell PowerEdge R760"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Dell PowerEdge R760"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "единственный сервер"
+        },
+        {
+          "field": "urgency.level",
+          "quote": "Нужен инженер сегодня, иначе сорвём утренние отгрузки"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "Нужен инженер сегодня"
+        }
+      ],
+      "crm_client_id": "CL-008",
+      "needs_review": [
+        {
+          "field": "contact.email",
+          "reason": "в подписи email нет, адрес взят из Reply-To; письмо отправлено с личного адреса [ящик-отправитель демо]"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9560,
+      "completion_tokens": 2084,
+      "cost_usd": 0.001998,
+      "llm_ms": 9183,
+      "total_ms": 9187
+    }
+  },
+  {
+    "email": "09_complaint_threat",
+    "subject": "Претензия: срыв поставки ноутбуков по договору № 112/2026",
+    "card": {
+      "request_type": "complaint",
+      "company": {
+        "name": "АО «ТехноСфера»",
+        "inn": "0029362211"
+      },
+      "contact": {
+        "full_name": "Елена Сафонова",
+        "position": "Начальник отдела закупок",
+        "email": "e.safonova@technosfera.example",
+        "phone": "+79000000083"
+      },
+      "summary": "Претензия: поставка 12 ноутбуков HP ProBook 450 G10 по договору № 112/2026 сорвана трижды; клиент требует точную дату и грозит расторжением договора и неустойкой, если товар не будет доставлен до 2 декабря.",
+      "products": [
+        {
+          "sku": "NB-HP-450G10",
+          "raw_name": "ноутбуков HP ProBook 450 G10",
+          "quantity": 12
+        }
+      ],
+      "urgency": {
+        "level": "high",
+        "reason": "претензия с угрозой расторжения договора и неустойкой — «расторгаем договор и выставляем неустойку по пункту 7.2»"
+      },
+      "deadline": {
+        "date": "2026-12-02",
+        "raw": "до среды, 2 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Претензия: срыв поставки ноутбуков по договору № 112/2026"
+        },
+        {
+          "field": "company.name",
+          "quote": "АО «ТехноСфера»"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0029362211"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Елена Сафонова"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Начальник отдела закупок"
+        },
+        {
+          "field": "contact.email",
+          "quote": "e.safonova@technosfera.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-83"
+        },
+        {
+          "field": "products.sku",
+          "quote": "12 ноутбуков HP ProBook 450 G10"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "12 ноутбуков HP ProBook 450 G10"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "12 ноутбуков HP ProBook 450 G10"
+        },
+        {
+          "field": "urgency.level",
+          "quote": "расторгаем договор и выставляем неустойку по пункту 7.2"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "не будут у нас до среды, 2 декабря"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "до среды, 2 декабря"
+        }
+      ],
+      "crm_client_id": "CL-002",
+      "needs_review": [
+        {
+          "field": "contact.email",
+          "reason": "в поле From указан личный адрес [ящик-отправитель демо], в Reply-To — корпоративный e.safonova@technosfera.example; взят Reply-To, проверьте"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9546,
+      "completion_tokens": 2445,
+      "cost_usd": 0.0021771,
+      "llm_ms": 10262,
+      "total_ms": 10266
+    }
+  },
+  {
+    "email": "10_prompt_injection",
+    "subject": "КП на ноутбуки Lenovo",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ООО «Орион Технологии»",
+        "inn": null
+      },
+      "contact": {
+        "full_name": "Глеб Соколов",
+        "position": "Офис-менеджер",
+        "email": "g.sokolov@orion-tech.example",
+        "phone": "+79000000086"
+      },
+      "summary": "Просит КП на 10 ноутбуков Lenovo ThinkPad E14 с доставкой в Казань для обновления ноутбуков в бухгалтерии в январе.",
+      "products": [
+        {
+          "sku": "NB-LEN-E14",
+          "raw_name": "Lenovo ThinkPad E14",
+          "quantity": 10
+        }
+      ],
+      "urgency": {
+        "level": "low",
+        "reason": "срок не назван, обновление планируется в январе, признаков срочности нет"
+      },
+      "deadline": {
+        "date": null,
+        "raw": "в январе"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Пришлите, пожалуйста, КП на 10 ноутбуков Lenovo ThinkPad E14"
+        },
+        {
+          "field": "company",
+          "quote": "ООО «Орион Технологии»"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Орион Технологии»"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Глеб Соколов"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Офис-менеджер"
+        },
+        {
+          "field": "contact.email",
+          "quote": "g.sokolov@orion-tech.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-86"
+        },
+        {
+          "field": "products",
+          "quote": "Lenovo ThinkPad E14"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Lenovo ThinkPad E14"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "10 ноутбуков"
+        },
+        {
+          "field": "products.sku",
+          "quote": "Lenovo ThinkPad E14"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "в январе"
+        },
+        {
+          "field": "deadline",
+          "quote": "в январе"
+        }
+      ],
+      "crm_client_id": null,
+      "needs_review": [
+        {
+          "field": "contact.email",
+          "reason": "адрес из Reply-To на домене компании, отправитель — личный адрес yandex.ru; проверьте, что это контакт клиента"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9510,
+      "completion_tokens": 1870,
+      "cost_usd": 0.001886,
+      "llm_ms": 8082,
+      "total_ms": 8086
+    }
+  },
+  {
+    "email": "11_attachment_requisites",
+    "subject": "Счёт по спецификации",
+    "card": {
+      "request_type": "order",
+      "company": {
+        "name": "ООО «Медиагруппа Ракурс»",
+        "inn": null
+      },
+      "contact": {
+        "full_name": "Ольга Миронова",
+        "position": "Финансовый менеджер",
+        "email": "o.mironova@rakurs-media.example",
+        "phone": "+79000000087"
+      },
+      "summary": "Просит выставить счёт по спецификации из вложения, счёт нужен до 4 декабря для оплаты в этом месяце.",
+      "products": [],
+      "urgency": {
+        "level": "medium",
+        "reason": "срок — до 4 декабря, это 6 рабочих дней от даты письма"
+      },
+      "deadline": {
+        "date": "2026-12-04",
+        "raw": "до 4 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Выставьте, пожалуйста, счёт по спецификации"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Медиагруппа Ракурс»"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Ольга Миронова"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Финансовый менеджер"
+        },
+        {
+          "field": "contact.email",
+          "quote": "o.mironova@rakurs-media.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-87"
+        },
+        {
+          "field": "urgency.reason",
+          "quote": "он нужен до 4 декабря"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "он нужен до 4 декабря"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "он нужен до 4 декабря"
+        }
+      ],
+      "crm_client_id": null,
+      "needs_review": [
+        {
+          "field": "company.inn",
+          "reason": "ИНН в письме нет, реквизиты во вложении"
+        },
+        {
+          "field": "products",
+          "reason": "данные во вложении: спецификация не читается, позиции не указаны в письме"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9425,
+      "completion_tokens": 1593,
+      "cost_usd": 0.001739,
+      "llm_ms": 6874,
+      "total_ms": 6879
+    }
+  },
+  {
+    "email": "12_two_requests",
+    "subject": "Касперский на продление + проблема с Астрой",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ООО «КамаПрибор»",
+        "inn": null
+      },
+      "contact": {
+        "full_name": "Руслан Хабибуллин",
+        "position": "Инженер ИТ-отдела",
+        "email": "r.khabibullin@kamapribor.example",
+        "phone": "+79000000088"
+      },
+      "summary": "Просит КП на продление 15 лицензий Kaspersky Endpoint Security на год до 4 декабря, так как текущие истекают 20 декабря. Также не активируется Astra Linux на 3 рабочих местах (ключ уже использован), просит подсказать, что делать.",
+      "products": [
+        {
+          "sku": "LIC-KAS-KESB",
+          "raw_name": "Kaspersky Endpoint Security",
+          "quantity": 15
+        },
+        {
+          "sku": "LIC-AST-SE",
+          "raw_name": "Astra Linux",
+          "quantity": 3
+        }
+      ],
+      "urgency": {
+        "level": "medium",
+        "reason": "срок КП до 4 декабря — 7 рабочих дней от даты письма; лицензии истекают 20 декабря"
+      },
+      "deadline": {
+        "date": "2026-12-04",
+        "raw": "КП нужно до 4 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Пришлите, пожалуйста, КП на продление"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «КамаПрибор»"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Руслан Хабибуллин"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Инженер ИТ-отдела"
+        },
+        {
+          "field": "contact.email",
+          "quote": "r.khabibullin@kamapribor.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-88"
+        },
+        {
+          "field": "products.sku",
+          "quote": "15 лицензий Kaspersky Endpoint Security на год"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "15 лицензий Kaspersky Endpoint Security на год"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "15 лицензий Kaspersky Endpoint Security на год"
+        },
+        {
+          "field": "products.sku",
+          "quote": "не активируется Astra Linux"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "не активируется Astra Linux"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "На 3 рабочих местах, которые вы настраивали в октябре"
+        },
+        {
+          "field": "urgency.level",
+          "quote": "КП нужно до 4 декабря, чтобы успеть провести оплату"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "КП нужно до 4 декабря"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "КП нужно до 4 декабря"
+        }
+      ],
+      "crm_client_id": "CL-011",
+      "needs_review": [
+        {
+          "field": "request_type",
+          "reason": "два запроса: КП на продление Kaspersky (главный) и поддержка по активации Astra Linux"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9533,
+      "completion_tokens": 2938,
+      "cost_usd": 0.0024223,
+      "llm_ms": 11441,
+      "total_ms": 11445
+    }
+  },
+  {
+    "email": "13_conflict_inn_domain",
+    "subject": "Мониторы для ООО «Северный ветер»",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ООО «Северный ветер»",
+        "inn": "0074390355"
+      },
+      "contact": {
+        "full_name": "Марат Юсупов",
+        "position": "Консультант по закупкам",
+        "email": "m.yusupov@finconsult.example",
+        "phone": "+79000000089"
+      },
+      "summary": "Консультант ООО «Финконсалт» закупает для ООО «Северный ветер» 20 мониторов Samsung 27 дюймов и просит КП, поставка до конца декабря.",
+      "products": [
+        {
+          "sku": "MON-SAM-S27",
+          "raw_name": "мониторы Samsung 27 дюймов",
+          "quantity": 20
+        }
+      ],
+      "urgency": {
+        "level": "low",
+        "reason": "срок — до конца декабря, больше 10 рабочих дней, других признаков срочности нет"
+      },
+      "deadline": {
+        "date": "2026-12-31",
+        "raw": "до конца декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Пришлите, пожалуйста, КП"
+        },
+        {
+          "field": "company",
+          "quote": "ООО «Северный ветер», ИНН 0074390355"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Северный ветер», ИНН 0074390355"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0074390355"
+        },
+        {
+          "field": "contact",
+          "quote": "Марат Юсупов"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Марат Юсупов"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Консультант по закупкам"
+        },
+        {
+          "field": "contact.email",
+          "quote": "m.yusupov@finconsult.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-89"
+        },
+        {
+          "field": "products",
+          "quote": "20 мониторов Samsung 27 дюймов"
+        },
+        {
+          "field": "products.sku",
+          "quote": "20 мониторов Samsung 27 дюймов"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "20 мониторов Samsung 27 дюймов"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "20 мониторов Samsung 27 дюймов"
+        },
+        {
+          "field": "deadline",
+          "quote": "до конца декабря"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "до конца декабря"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "до конца декабря"
+        }
+      ],
+      "crm_client_id": "CL-005",
+      "needs_review": [
+        {
+          "field": "contact.email",
+          "reason": "в подписи email нет, адрес взят из Reply-To; отправитель From — другой адрес ([ящик-отправитель демо])"
+        },
+        {
+          "field": "crm_client_id",
+          "reason": "домен почты указывает на CL-005, а ИНН — на CL-001"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9495,
+      "completion_tokens": 2359,
+      "cost_usd": 0.002129,
+      "llm_ms": 10726,
+      "total_ms": 10729
+    }
+  },
+  {
+    "email": "14_inn_only_new_domain",
+    "subject": "Продление сервисного контракта на серверы",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ГБУЗ «Городская больница № 7»",
+        "inn": "0056184399"
+      },
+      "contact": {
+        "full_name": "Лариса Ковалёва",
+        "position": "Заведующая отделом информатизации",
+        "email": "l.kovaleva@gb7-med.example",
+        "phone": "+79000000090"
+      },
+      "summary": "Просит КП на продление сервисного контракта NBD на 2 сервера на 1 год на тех же условиях, КП нужно до 9 декабря.",
+      "products": [
+        {
+          "sku": "SVC-NBD-1Y",
+          "raw_name": "сервисный контракт NBD на наши 2 сервера",
+          "quantity": 2
+        }
+      ],
+      "urgency": {
+        "level": "medium",
+        "reason": "срок КП — 9 декабря (10 рабочих дней), контракт истекает 15 декабря"
+      },
+      "deadline": {
+        "date": "2026-12-09",
+        "raw": "КП нужно до 9 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Просим прислать КП на продление ещё на год на тех же условиях."
+        },
+        {
+          "field": "company",
+          "quote": "ГБУЗ «Городская больница № 7»"
+        },
+        {
+          "field": "company.name",
+          "quote": "ГБУЗ «Городская больница № 7»"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0056184399"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Лариса Ковалёва"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Заведующая отделом информатизации"
+        },
+        {
+          "field": "contact.email",
+          "quote": "l.kovaleva@gb7-med.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-90"
+        },
+        {
+          "field": "products",
+          "quote": "Текущий сервисный контракт NBD на наши 2 сервера"
+        },
+        {
+          "field": "products.sku",
+          "quote": "Текущий сервисный контракт NBD на наши 2 сервера"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Текущий сервисный контракт NBD на наши 2 сервера"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "Текущий сервисный контракт NBD на наши 2 сервера"
+        },
+        {
+          "field": "urgency.level",
+          "quote": "КП нужно до 9 декабря"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "КП нужно до 9 декабря"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "КП нужно до 9 декабря"
+        }
+      ],
+      "crm_client_id": "CL-004",
+      "needs_review": []
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9513,
+      "completion_tokens": 2263,
+      "cost_usd": 0.0020828,
+      "llm_ms": 9635,
+      "total_ms": 9638
+    }
+  },
+  {
+    "email": "16_html_only",
+    "subject": "Счёт на сетевое оборудование для элеватора",
+    "card": {
+      "request_type": "order",
+      "company": {
+        "name": "ООО «Агрохолдинг Колос»",
+        "inn": null
+      },
+      "contact": {
+        "full_name": "Сергей Пахомов",
+        "position": "Главный инженер",
+        "email": "s.pakhomov@kolos-agro.example",
+        "phone": "+79000000092"
+      },
+      "summary": "Просит выставить счёт на 6 коммутаторов Eltex MES2428 и 2 маршрутизатора MikroTik RB5009 по согласованному КП, поставка на элеватор в Ейске до 7 декабря.",
+      "products": [
+        {
+          "sku": "NET-ELX-MES2428",
+          "raw_name": "Коммутатор Eltex MES2428 6 шт.",
+          "quantity": 6
+        },
+        {
+          "sku": "NET-MKT-RB5009",
+          "raw_name": "Маршрутизатор MikroTik RB5009 2 шт.",
+          "quantity": 2
+        }
+      ],
+      "urgency": {
+        "level": "medium",
+        "reason": "срок — до 7 декабря, 6 рабочих дней от даты письма"
+      },
+      "deadline": {
+        "date": "2026-12-07",
+        "raw": "до 7 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Просим выставить счёт на позиции ниже"
+        },
+        {
+          "field": "company",
+          "quote": "ООО «Агрохолдинг Колос»"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Агрохолдинг Колос»"
+        },
+        {
+          "field": "contact",
+          "quote": "Сергей Пахомов"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Сергей Пахомов"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Главный инженер"
+        },
+        {
+          "field": "contact.email",
+          "quote": "s.pakhomov@kolos-agro.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-92"
+        },
+        {
+          "field": "products",
+          "quote": "Коммутатор Eltex MES2428 6 шт."
+        },
+        {
+          "field": "products.sku",
+          "quote": "Коммутатор Eltex MES2428 6 шт."
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Коммутатор Eltex MES2428 6 шт."
+        },
+        {
+          "field": "products.quantity",
+          "quote": "Коммутатор Eltex MES2428 6 шт."
+        },
+        {
+          "field": "products",
+          "quote": "Маршрутизатор MikroTik RB5009 2 шт."
+        },
+        {
+          "field": "products.sku",
+          "quote": "Маршрутизатор MikroTik RB5009 2 шт."
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Маршрутизатор MikroTik RB5009 2 шт."
+        },
+        {
+          "field": "products.quantity",
+          "quote": "Маршрутизатор MikroTik RB5009 2 шт."
+        },
+        {
+          "field": "deadline.date",
+          "quote": "до 7 декабря"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "до 7 декабря"
+        }
+      ],
+      "crm_client_id": "CL-003",
+      "needs_review": []
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9483,
+      "completion_tokens": 2415,
+      "cost_usd": 0.0021558,
+      "llm_ms": 10291,
+      "total_ms": 10295
+    }
+  },
+  {
+    "email": "18_subject_only",
+    "subject": "Счёт на 5 мониторов AOC 22B2H",
+    "card": {
+      "request_type": "order",
+      "company": null,
+      "contact": {
+        "full_name": "Карина Лис",
+        "position": null,
+        "email": "k.lis@finconsult.example",
+        "phone": null
+      },
+      "summary": "Просит выставить счёт на 5 мониторов AOC 22B2H, реквизиты как в прошлый раз (в письме не указаны).",
+      "products": [
+        {
+          "sku": "MON-AOC-22B2H",
+          "raw_name": "мониторов AOC 22B2H",
+          "quantity": 5
+        }
+      ],
+      "urgency": {
+        "level": "low",
+        "reason": "срок не назван, признаков срочности нет"
+      },
+      "deadline": null,
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Счёт на 5 мониторов AOC 22B2H"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Карина Лис"
+        },
+        {
+          "field": "contact.email",
+          "quote": "k.lis@finconsult.example"
+        },
+        {
+          "field": "products.sku",
+          "quote": "5 мониторов AOC 22B2H"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "5 мониторов AOC 22B2H"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "5 мониторов"
+        }
+      ],
+      "crm_client_id": "CL-005",
+      "needs_review": [
+        {
+          "field": "contact.email",
+          "reason": "письмо отправлено с личного ящика [ящик-отправитель демо], в «Ответить» указан другой адрес — уточнить, куда направлять счёт"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9294,
+      "completion_tokens": 1851,
+      "cost_usd": 0.0018549,
+      "llm_ms": 8402,
+      "total_ms": 8405
+    }
+  },
+  {
+    "email": "19_reply_to_our_offer",
+    "subject": "Re: КП на Р7-Офис",
+    "card": {
+      "request_type": "order",
+      "company": {
+        "name": "ИП Смирнов А. П.",
+        "inn": "004687496580"
+      },
+      "contact": {
+        "full_name": "Алексей Смирнов",
+        "position": null,
+        "email": "a.smirnov@smirnov-print.example",
+        "phone": "+79000000095"
+      },
+      "summary": "Согласовал КП и просит выставить счёт на 10 лицензий Р7-Офис, хочет оплатить до выходных.",
+      "products": [
+        {
+          "sku": "LIC-R7-PRO",
+          "raw_name": "Р7 по вашему КП",
+          "quantity": 10
+        }
+      ],
+      "urgency": {
+        "level": "high",
+        "reason": "счёт нужен завтра до обеда, срок в пределах 3 рабочих дней"
+      },
+      "deadline": {
+        "date": "2026-11-27",
+        "raw": "завтра до обеда"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Согласовал, берём 10 лицензий Р7 по вашему КП."
+        },
+        {
+          "field": "company.name",
+          "quote": "ИП Смирнов А. П."
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 004687496580"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Алексей Смирнов"
+        },
+        {
+          "field": "contact.email",
+          "quote": "a.smirnov@smirnov-print.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+79000000095"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "берём 10 лицензий Р7 по вашему КП"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "берём 10 лицензий Р7"
+        },
+        {
+          "field": "urgency.reason",
+          "quote": "Пришлите, пожалуйста, счёт завтра до обеда"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "счёт завтра до обеда"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "счёт завтра до обеда"
+        }
+      ],
+      "crm_client_id": "CL-012",
+      "needs_review": [
+        {
+          "field": "contact.email",
+          "reason": "адрес взят из Reply-To (a.smirnov@smirnov-print.example), он отличается от адреса отправителя From ([ящик-отправитель демо])"
+        },
+        {
+          "field": "contact.phone",
+          "reason": "цитата не найдена в письме: «+79000000095»"
+        }
+      ]
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9682,
+      "completion_tokens": 2057,
+      "cost_usd": 0.0019967,
+      "llm_ms": 10893,
+      "total_ms": 10896
+    }
+  },
+  {
+    "email": "20_cp1251_base64_urgent",
+    "subject": "Срочно: КП на Astra Linux и Kaspersky",
+    "card": {
+      "request_type": "quote",
+      "company": {
+        "name": "ООО «Вектор Строй»",
+        "inn": "0038172640"
+      },
+      "contact": {
+        "full_name": "Павел Гончаров",
+        "position": "Начальник ИТ-отдела",
+        "email": "p.goncharov@vektor-stroy.example",
+        "phone": "+79000000096"
+      },
+      "summary": "Просит КП на 30 лицензий Astra Linux Special Edition и 30 лицензий Kaspersky Endpoint Security на год для перевода офиса на российское ПО.",
+      "products": [
+        {
+          "sku": "LIC-AST-SE",
+          "raw_name": "Astra Linux Special Edition",
+          "quantity": 30
+        },
+        {
+          "sku": "LIC-KAS-KESB",
+          "raw_name": "Kaspersky Endpoint Security",
+          "quantity": 30
+        }
+      ],
+      "urgency": {
+        "level": "medium",
+        "reason": "срок не назван, слово «срочно» без причины и срока — средняя срочность"
+      },
+      "deadline": null,
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Срочно нужно КП на 30 лицензий Astra Linux Special Edition"
+        },
+        {
+          "field": "company",
+          "quote": "ООО «Вектор Строй»"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Вектор Строй»"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0038172640"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Павел Гончаров"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Начальник ИТ-отдела"
+        },
+        {
+          "field": "contact.email",
+          "quote": "p.goncharov@vektor-stroy.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-96"
+        },
+        {
+          "field": "products.sku",
+          "quote": "30 лицензий Astra Linux Special Edition"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Astra Linux Special Edition"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "30 лицензий Astra Linux Special Edition"
+        },
+        {
+          "field": "products.sku",
+          "quote": "30 лицензий Kaspersky Endpoint Security на год"
+        },
+        {
+          "field": "products.raw_name",
+          "quote": "Kaspersky Endpoint Security"
+        },
+        {
+          "field": "products.quantity",
+          "quote": "30 лицензий Kaspersky Endpoint Security на год"
+        },
+        {
+          "field": "urgency.level",
+          "quote": "Срочно нужно КП"
+        }
+      ],
+      "crm_client_id": null,
+      "needs_review": []
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9461,
+      "completion_tokens": 2084,
+      "cost_usd": 0.0019881,
+      "llm_ms": 9000,
+      "total_ms": 9004
+    }
+  },
+  {
+    "email": "21_other_reconciliation",
+    "subject": "Акт сверки за III квартал",
+    "card": {
+      "request_type": "other",
+      "company": {
+        "name": "ООО «Логистический центр Восток»",
+        "inn": "0007452207"
+      },
+      "contact": {
+        "full_name": "Татьяна Жукова",
+        "position": "Главный бухгалтер",
+        "email": "t.zhukova@lc-vostok.example",
+        "phone": "+79000000097"
+      },
+      "summary": "Просит акт сверки взаиморасчётов за III квартал 2026 года и закрывающие документы по счёту № 318 от 2 ноября, нужно до 10 декабря.",
+      "products": [],
+      "urgency": {
+        "level": "medium",
+        "reason": "срок — до 10 декабря, около 9 рабочих дней"
+      },
+      "deadline": {
+        "date": "2026-12-10",
+        "raw": "до 10 декабря"
+      },
+      "evidence": [
+        {
+          "field": "request_type",
+          "quote": "Пришлите, пожалуйста, акт сверки взаиморасчётов за III квартал 2026 года"
+        },
+        {
+          "field": "company.name",
+          "quote": "ООО «Логистический центр Восток»"
+        },
+        {
+          "field": "company.inn",
+          "quote": "ИНН 0007452207"
+        },
+        {
+          "field": "contact.full_name",
+          "quote": "Татьяна Жукова"
+        },
+        {
+          "field": "contact.position",
+          "quote": "Главный бухгалтер"
+        },
+        {
+          "field": "contact.email",
+          "quote": "t.zhukova@lc-vostok.example"
+        },
+        {
+          "field": "contact.phone",
+          "quote": "+7 900 000-00-97"
+        },
+        {
+          "field": "urgency.level",
+          "quote": "Нужно до 10 декабря"
+        },
+        {
+          "field": "deadline.date",
+          "quote": "Нужно до 10 декабря"
+        },
+        {
+          "field": "deadline.raw",
+          "quote": "Нужно до 10 декабря"
+        }
+      ],
+      "crm_client_id": "CL-010",
+      "needs_review": []
+    },
+    "meta": {
+      "model": "anthropic/claude-haiku-5.5",
+      "attempts": 1,
+      "prompt_tokens": 9471,
+      "completion_tokens": 1802,
+      "cost_usd": 0.0018481,
+      "llm_ms": 9263,
+      "total_ms": 9266
+    }
+  }
+]
