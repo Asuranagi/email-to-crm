@@ -1,0 +1,20 @@
+# Публичные почтовые сервисы: по таким доменам клиента в базе не ищем.
+gmail.com
+googlemail.com
+yandex.ru
+ya.ru
+yandex.com
+mail.ru
+bk.ru
+inbox.ru
+list.ru
+internet.ru
+rambler.ru
+icloud.com
+me.com
+outlook.com
+hotmail.com
+live.com
+yahoo.com
+proton.me
+protonmail.com

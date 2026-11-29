@@ -51,6 +51,12 @@ def clients() -> list[dict[str, str]]:
     return _read_csv("clients.csv")
 
 
+@cache
+def public_email_domains() -> frozenset[str]:
+    lines = (DICTIONARIES_DIR / "public_domains.txt").read_text(encoding="utf-8").splitlines()
+    return frozenset(line.strip().lower() for line in lines if line.strip() and not line.startswith("#"))
+
+
 def request_type_codes() -> tuple[str, ...]:
     return tuple(t["code"] for t in request_types())
 
@@ -61,6 +67,17 @@ def urgency_codes() -> tuple[str, ...]:
 
 def product_skus() -> tuple[str, ...]:
     return tuple(p["sku"] for p in products())
+
+
+@cache
+def field_docs() -> dict[str, str]:
+    """Описание каждого поля карточки из fields.yaml по пути: company.inn → how_to_fill."""
+    docs: dict[str, str] = {}
+    for field in fields_spec()["fields"]:
+        docs[field["name"]] = field["how_to_fill"]
+        for sub in field.get("fields", []):
+            docs[f"{field['name']}.{sub['name']}"] = sub["how_to_fill"]
+    return docs
 
 
 def field_paths(*, include_code: bool) -> tuple[str, ...]:

@@ -1,0 +1,83 @@
+{% set weekdays = ["понедельник", "вторник", "среда", "четверг", "пятница", "суббота", "воскресенье"] %}
+{% macro requirement(field) -%}
+{% if field.required %}обязательное{% elif field.type.startswith("list") %}может быть пустым списком{% else %}может быть null{% endif %}
+{%- endmacro %}
+# Справочники
+
+## Общие правила заполнения
+
+{% for rule in fields_spec.rules %}
+- {{ rule }}
+{% endfor %}
+
+## Поля карточки
+
+{% for field in fields_spec.fields if field.filled_by != "code" %}
+- `{{ field.name }}` — {{ field.type }}, {{ requirement(field) }}. {{ field.how_to_fill }}
+{% for sub in field.get("fields", []) %}
+  - `{{ field.name }}.{{ sub.name }}` — {{ sub.type }}, {{ requirement(sub) }}. {{ sub.how_to_fill }}
+{% endfor %}
+{% endfor %}
+
+## Типы обращений (request_type)
+
+{% for type in request_types %}
+- `{{ type.code }}` — {{ type.name }}. {{ type.description }} Примеры: {{ type.examples | join("; ") }}
+{% endfor %}
+
+## Срочность (urgency.level)
+
+{% for rule in urgency.rules %}
+- {{ rule }}
+{% endfor %}
+
+{% for level in urgency.levels %}
+### `{{ level.code }}` — {{ level.name }}
+
+{% for criterion in level.criteria %}
+- {{ criterion }}
+{% endfor %}
+
+Примеры: {{ level.examples | join("; ") }}
+
+{% endfor %}
+## Каталог (products.sku)
+
+| sku | название | категория | синонимы |
+|---|---|---|---|
+{% for product in products %}
+| {{ product.sku }} | {{ product.name }} | {{ product.category }} | {{ product.synonyms | join(", ") }} |
+{% endfor %}
+
+# Подсказки от кода
+
+Найдено в письме автоматически: телефоны приведены к виду +7XXXXXXXXXX, ИНН проверены по контрольной сумме.
+
+{% if email.date %}
+- Дата получения письма: {{ email.date.strftime("%Y-%m-%d") }}, {{ weekdays[email.date.weekday()] }}.
+{% else %}
+- Дата получения письма неизвестна.
+{% endif %}
+- Отправитель по заголовку From: {{ facts.sender_email or "не указан" }}.
+{% if email.auto_submitted %}
+- В заголовках есть Auto-Submitted: письмо отправлено автоматически.
+{% endif %}
+{% if facts.emails | length > 1 %}
+- Адреса в письме: {{ facts.emails | join(", ") }}.
+{% endif %}
+{% if facts.phones %}
+- Телефоны в письме:
+{% for phone in facts.phones %}
+  - «{{ phone.raw }}» → {{ phone.normalized }}{{ " (мобильный)" if phone.mobile else "" }}
+{% endfor %}
+{% else %}
+- Телефонов в письме нет.
+{% endif %}
+{% if facts.inns %}
+- ИНН в письме:
+{% for inn in facts.inns %}
+  - {{ inn.value }} — контрольная сумма {{ "сходится" if inn.valid else "НЕ сходится" }}
+{% endfor %}
+{% else %}
+- ИНН в письме нет.
+{% endif %}

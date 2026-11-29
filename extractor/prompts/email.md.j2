@@ -1,0 +1,6 @@
+От: {{ email.sender }}
+Кому: {{ email.to }}
+Дата: {{ email.date.strftime("%Y-%m-%d %H:%M %z") if email.date else "не указана" }}
+Тема: {{ email.subject }}
+
+{{ email.text }}
