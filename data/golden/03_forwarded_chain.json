@@ -1,0 +1,49 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "АО «Уралмашстрой»",
+    "inn": "0070651292"
+  },
+  "contact": {
+    "full_name": "Наталья Громова",
+    "position": "Ведущий специалист отдела закупок",
+    "email": "n.gromova@uralmashstroy.example",
+    "phone": "+79000000021"
+  },
+  "summary": "Просит КП на 2 сервера Dell PowerEdge R760 и сервисный контракт с реакцией 4 часа на оба сервера на год для нового ЦОД. КП нужно до 11 декабря; запасной вариант — серверы YADRO.",
+  "products": [
+    {
+      "sku": "SRV-DEL-R760",
+      "raw_name": "два сервера Dell PowerEdge R760",
+      "quantity": 2
+    },
+    {
+      "sku": "SVC-4H-1Y",
+      "raw_name": "сервисный контракт с реакцией 4 часа на оба сервера сроком на год",
+      "quantity": 2
+    }
+  ],
+  "urgency": {
+    "level": "medium",
+    "reason": "КП нужно до 11 декабря — через 10 рабочих дней"
+  },
+  "deadline": {
+    "date": "2026-12-11",
+    "raw": "до 11 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Просим КП на два сервера Dell PowerEdge R760"},
+    {"field": "company.name", "quote": "Договор и счёт — на АО «Уралмашстрой»"},
+    {"field": "company.inn", "quote": "ИНН 0070651292"},
+    {"field": "contact.full_name", "quote": "Наталья Громова"},
+    {"field": "contact.position", "quote": "Ведущий специалист отдела закупок"},
+    {"field": "contact.email", "quote": "n.gromova@uralmashstroy.example"},
+    {"field": "contact.phone", "quote": "Тел.: +7 900 000-00-21"},
+    {"field": "products", "quote": "два сервера Dell PowerEdge R760"},
+    {"field": "products", "quote": "сервисный контракт с реакцией 4 часа на оба сервера сроком на год"},
+    {"field": "urgency", "quote": "КП нужно до 11 декабря — 14-го у нас защита бюджета"},
+    {"field": "deadline", "quote": "КП нужно до 11 декабря"}
+  ],
+  "crm_client_id": "CL-007",
+  "needs_review": []
+}

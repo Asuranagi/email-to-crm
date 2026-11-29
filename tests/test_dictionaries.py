@@ -82,6 +82,6 @@ def test_client_inn_checksum(client):
     assert is_valid_inn(client["inn"])
 
 
-@pytest.mark.parametrize("inn", ["7701064207", "503608265956", "77010642", "77О1064206"])
+@pytest.mark.parametrize("inn", ["0007542207", "004687496581", "00745222", "OO74390355"])
 def test_invalid_inn_rejected(inn):
     assert not is_valid_inn(inn)

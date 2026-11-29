@@ -1,0 +1,25 @@
+{
+  "request_type": "not_lead",
+  "company": null,
+  "contact": {
+    "full_name": "Анна Ветрова",
+    "position": "Менеджер по закупкам",
+    "email": "a.vetrova@severveter.example",
+    "phone": null
+  },
+  "summary": "Автоответ: Анна Ветрова в отпуске с 23 ноября по 4 декабря, по закупкам и оплате счетов замещает Павел Зимин (p.zimin@severveter.example).",
+  "products": [],
+  "urgency": {
+    "level": "low",
+    "reason": "не заявка — автоответ об отпуске"
+  },
+  "deadline": null,
+  "evidence": [
+    {"field": "request_type", "quote": "Я в отпуске с 23 ноября по 4 декабря, доступа к почте не будет"},
+    {"field": "contact.full_name", "quote": "Анна Ветрова"},
+    {"field": "contact.position", "quote": "Менеджер по закупкам"},
+    {"field": "contact.email", "quote": "a.vetrova@severveter.example"}
+  ],
+  "crm_client_id": "CL-001",
+  "needs_review": []
+}

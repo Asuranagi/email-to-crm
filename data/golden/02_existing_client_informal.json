@@ -1,0 +1,38 @@
+{
+  "request_type": "quote",
+  "company": null,
+  "contact": {
+    "full_name": "Сергей Котов",
+    "position": null,
+    "email": "s.kotov@hlebdom.example",
+    "phone": null
+  },
+  "summary": "Просит рассчитать продление Kaspersky на все компьютеры компании: текущие лицензии истекают 10 декабря. Число рабочих мест не названо.",
+  "products": [
+    {
+      "sku": "LIC-KAS-KESB",
+      "raw_name": "касперский",
+      "quantity": null
+    }
+  ],
+  "urgency": {
+    "level": "medium",
+    "reason": "лицензии истекают 10 декабря — меньше чем через месяц"
+  },
+  "deadline": {
+    "date": "2026-12-10",
+    "raw": "кончается 10 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "посчитайте сколько выйдет"},
+    {"field": "contact.full_name", "quote": "Сергей Котов"},
+    {"field": "contact.email", "quote": "s.kotov@hlebdom.example"},
+    {"field": "products", "quote": "касперский кончается 10 декабря, надо продлить на все компы"},
+    {"field": "urgency", "quote": "кончается 10 декабря"},
+    {"field": "deadline", "quote": "кончается 10 декабря"}
+  ],
+  "crm_client_id": "CL-008",
+  "needs_review": [
+    {"field": "products.quantity", "reason": "«на все компы» — число рабочих мест не названо"}
+  ]
+}

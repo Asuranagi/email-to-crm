@@ -1,0 +1,55 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "ООО «Гранит Девелопмент»",
+    "inn": "0055292578"
+  },
+  "contact": {
+    "full_name": "Ольга Дроздова",
+    "position": "Руководитель административно-хозяйственного отдела",
+    "email": "o.drozdova@granit-dev.example",
+    "phone": "+79000000011"
+  },
+  "summary": "Просит КП на 25 ноутбуков ThinkPad E14, 25 мониторов 27 дюймов и 2 широкоформатных монитора для нового офиса в Твери, со сроками поставки и условиями оплаты. КП нужно до 4 декабря.",
+  "products": [
+    {
+      "sku": "NB-LEN-E14",
+      "raw_name": "Ноутбуки Lenovo ThinkPad E14 (Core i5, 16 ГБ, 512 ГБ)",
+      "quantity": 25
+    },
+    {
+      "sku": "MON-SAM-S27",
+      "raw_name": "Мониторы 27 дюймов",
+      "quantity": 25
+    },
+    {
+      "sku": "MON-LG-34WQ",
+      "raw_name": "Широкоформатные мониторы для переговорной",
+      "quantity": 2
+    }
+  ],
+  "urgency": {
+    "level": "medium",
+    "reason": "КП нужно до 4 декабря — через 8 рабочих дней"
+  },
+  "deadline": {
+    "date": "2026-12-04",
+    "raw": "до 4 декабря"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "Просим подготовить коммерческое предложение на поставку"},
+    {"field": "company.name", "quote": "ООО «Гранит Девелопмент»"},
+    {"field": "company.inn", "quote": "ИНН 0055292578"},
+    {"field": "contact.full_name", "quote": "Ольга Дроздова"},
+    {"field": "contact.position", "quote": "Руководитель административно-хозяйственного отдела"},
+    {"field": "contact.email", "quote": "o.drozdova@granit-dev.example"},
+    {"field": "contact.phone", "quote": "Моб.: +7 900 000-00-11"},
+    {"field": "products", "quote": "Ноутбуки Lenovo ThinkPad E14 (Core i5, 16 ГБ, 512 ГБ) — 25 шт."},
+    {"field": "products", "quote": "Мониторы 27 дюймов — 25 шт."},
+    {"field": "products", "quote": "Широкоформатные мониторы для переговорной — 2 шт."},
+    {"field": "urgency", "quote": "Коммерческое предложение просим прислать до 4 декабря"},
+    {"field": "deadline", "quote": "Коммерческое предложение просим прислать до 4 декабря"}
+  ],
+  "crm_client_id": null,
+  "needs_review": []
+}

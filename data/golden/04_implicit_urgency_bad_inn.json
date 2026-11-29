@@ -1,0 +1,47 @@
+{
+  "request_type": "quote",
+  "company": {
+    "name": "ООО «Логистический центр Восток»",
+    "inn": "0007542207"
+  },
+  "contact": {
+    "full_name": "Денис Аксёнов",
+    "position": "Руководитель проекта открытия филиала",
+    "email": "d.aksenov@lc-vostok.example",
+    "phone": "+79000000041"
+  },
+  "summary": "Открывают филиал в Красноярске: просят подобрать точки доступа для Wi-Fi на складе около 2000 м², модель и количество — на наше усмотрение. Оборудование нужно до четверга, иначе сорвётся запуск филиала.",
+  "products": [
+    {
+      "sku": null,
+      "raw_name": "какие-то точки доступа",
+      "quantity": null
+    }
+  ],
+  "urgency": {
+    "level": "high",
+    "reason": "если до четверга (3 рабочих дня) не решить с оборудованием, сорвётся запуск филиала"
+  },
+  "deadline": {
+    "date": "2026-11-26",
+    "raw": "до четверга"
+  },
+  "evidence": [
+    {"field": "request_type", "quote": "какие и сколько, подскажите сами"},
+    {"field": "company.name", "quote": "ООО «Логистический центр Восток»"},
+    {"field": "company.inn", "quote": "ИНН 0007542207"},
+    {"field": "contact.full_name", "quote": "Денис Аксёнов"},
+    {"field": "contact.position", "quote": "Руководитель проекта открытия филиала"},
+    {"field": "contact.email", "quote": "d.aksenov@lc-vostok.example"},
+    {"field": "contact.phone", "quote": "+7 900 000-00-41"},
+    {"field": "products", "quote": "Нужен нормальный вайфай на весь склад — какие-то точки доступа"},
+    {"field": "urgency", "quote": "если до четверга не закроем вопрос с оборудованием, сорвётся запуск филиала"},
+    {"field": "deadline", "quote": "до четверга"}
+  ],
+  "crm_client_id": "CL-010",
+  "needs_review": [
+    {"field": "products.sku", "reason": "подходят две позиции — Ubiquiti UniFi U6 Pro и Eltex WEP-3ax, клиент просит подобрать"},
+    {"field": "products.quantity", "reason": "количество клиент просит рассчитать: склад около 2000 м², стеллажи под потолок"},
+    {"field": "company.inn", "reason": "ИНН не проходит контрольную сумму"}
+  ]
+}
