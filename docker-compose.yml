@@ -1,0 +1,14 @@
+services:
+  app:
+    build: .
+    ports:
+      - "8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - demo-data:/app/demo_data
+    restart: unless-stopped
+
+volumes:
+  demo-data:
